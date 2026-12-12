@@ -35,7 +35,15 @@
       : positions.reverse().find(position => position < track.scrollLeft - 10) ?? maximum;
     track.scrollTo({left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
+  let speed = 0;
+  let braking = false;
+  function slowToStop() {
+    clearTimeout(resumeTimer);
+    braking = true;
+  }
   function stopAutoplay() {
+    braking = false;
+    speed = 0;
     cancelAnimationFrame(autoplay);
     clearTimeout(resumeTimer);
     lastFrame = undefined;
@@ -44,10 +52,18 @@
     const maximum = track.scrollWidth - track.clientWidth;
     const elapsed = lastFrame === undefined ? 0 : Math.min(50, now - lastFrame);
     lastFrame = now;
-    position = Math.max(0, Math.min(maximum, position + direction * elapsed * .036));
+    const seconds = elapsed / 1000;
+    speed = braking ? Math.max(0, speed - seconds * 150) : Math.min(60, speed + seconds * 180);
+    if (braking && !speed) return;
+    const distance = direction > 0 ? maximum - position : position;
+    const edgeSpeed = Math.sqrt(300 * Math.max(0, distance));
+    const velocity = Math.min(speed, Math.max(4, edgeSpeed));
+    position = Math.max(0, Math.min(maximum, position + direction * seconds * velocity));
     track.scrollLeft = position;
-    if (position === maximum) direction = -1;
-    else if (position === 0) direction = 1;
+    if (position === maximum || position === 0) {
+      direction = position === maximum ? -1 : 1;
+      speed = 0;
+    }
     autoplay = requestAnimationFrame(scrollAutomatically);
   }
   function startAutoplay(delay = 0) {
@@ -61,13 +77,14 @@
     }, delay);
   }
   function navigate(direction) {
+    stopAutoplay();
     advance(direction);
     startAutoplay(1200);
   }
   document.querySelectorAll('[data-direction]').forEach(button => {
     button.addEventListener('click', () => navigate(Number(button.dataset.direction)));
   });
-  carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') stopAutoplay(); });
+  carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') slowToStop(); });
   carousel.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') startAutoplay(); });
   carousel.addEventListener('focusin', stopAutoplay);
   carousel.addEventListener('focusout', () => setTimeout(startAutoplay, 0));
@@ -95,13 +112,6 @@
   window.addEventListener('resize', () => startAutoplay());
   document.addEventListener('visibilitychange', () => startAutoplay());
   reducedMotion.addEventListener('change', () => startAutoplay());
-  const themeButton = document.getElementById('theme-toggle');
-  themeButton.addEventListener('click', () => {
-    const dark = document.documentElement.dataset.theme !== 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    themeButton.setAttribute('aria-pressed', String(dark));
-    themeButton.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-  });
   document.addEventListener('keydown', event => {
     if (event.key.toLowerCase() === 't' && !event.metaKey && !event.ctrlKey && !event.altKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
       document.querySelector('.home-telegram').click();

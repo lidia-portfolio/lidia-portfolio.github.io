@@ -1,18 +1,19 @@
 /* Лайтбокс для картинок кейса: клик/тап, Esc, фон, крестик, стрелки, свайп. Без библиотек. */
 (() => {
-  const imgs = [...document.querySelectorAll("[data-home-zoom]")];
-  if (!imgs.length) return;
+  const images = [...document.querySelectorAll("[data-home-zoom]")];
+  if (!images.length) return;
+  let imgs = [];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0, lastFocus = null, root = null;
   const el = (tag, cls, attrs = {}) => { const n = document.createElement(tag); n.className = cls; Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
 
-  imgs.forEach((img, i) => {
+  images.forEach((img) => {
     img.classList.add("zoomable");
     img.tabIndex = 0;
     img.setAttribute("role", "button");
     img.setAttribute("aria-label", "Открыть крупно: " + img.alt);
-    img.addEventListener("click", () => open(i));
-    img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+    img.addEventListener("click", () => open(img));
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
   });
 
   const build = () => {
@@ -57,9 +58,14 @@
     root.querySelector(".lb-prev").hidden = root.querySelector(".lb-next").hidden = imgs.length < 2;
   };
   const step = (d) => { index = (index + d + imgs.length) % imgs.length; show(); };
-  function open(i) {
+  function open(img) {
     if (!root) build();
-    lastFocus = document.activeElement; index = i; show();
+    lastFocus = document.activeElement;
+    const group = images.filter(item => item.dataset.homeZoom === img.dataset.homeZoom);
+    const unique = new Map(group.map(item => [item.dataset.full || item.src, item]));
+    imgs = [...unique.values()];
+    index = imgs.indexOf(unique.get(img.dataset.full || img.src));
+    show();
     root.classList.remove("is-open"); root.style.display = "flex";
     document.body.style.overflow = "hidden"; document.documentElement.style.overscrollBehavior = "none";
     if (reduce.matches) root.classList.add("is-open"); else requestAnimationFrame(() => root.classList.add("is-open"));
