@@ -18,17 +18,24 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 .travel header,.travel footer { display:flex; align-items:center; justify-content:space-between; gap:16px; font:16px 'Geist Mono',monospace; }
 .travel header { justify-content:flex-end; margin-bottom:49px; }
 .travel .author { margin-right:auto; white-space:nowrap; }
-.travel header .theme-toggle { background:transparent; }
-html[data-theme=dark] .travel header .theme-toggle { background:transparent; }
 .travel a { color:inherit; text-decoration:none; }
 .travel a:hover { text-decoration:underline; }
 .travel section { max-width:740px; margin:auto; }
 .travel h1,.travel h2 { font-size:32px; line-height:1.22; font-weight:400; margin:24px 0 16px; max-width:640px; }
 .travel p { margin:0; max-width:586px; color:var(--muted); }
-.travel-start { display:block; width:98%; height:auto; aspect-ratio: 830/498; object-fit:cover; object-position:top; margin:24px auto 32px; border-radius:24px; }
-.travel-reel { position:relative; overflow:hidden; width:100%; padding:0; border:0; cursor:zoom-in; display:grid; place-items:center; aspect-ratio:8/5; background:var(--surface); border-radius:31px; margin-top:24px; }
-.travel-screen { position:relative; width:86%; aspect-ratio:1280/850; overflow:hidden; border-radius:2% / 3%; }
-.travel-screen video { position:absolute; width:109%; height:auto; left:50%; top:50%; transform:translate(-50%,-50%); }
+.travel-start, .travel-reel {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  margin:24px 0 0;
+  overflow:hidden;
+  border-radius:31px;
+  background:radial-gradient(ellipse 42% 65% at 8% 79%,#ffff98 0%,#ffed50 37%,transparent 86%),radial-gradient(ellipse 57% 47% at 79% 4%,#fff780,#ffcd1b 48%,transparent 90%),linear-gradient(130deg,#ff7400,#ffae13 53%,#ff6300);
+}
+.travel-start { padding:4.55%; margin-bottom:32px; }
+.travel-start img { display:block; width:100%; height:auto; border-radius:1.9% / 2.9%; }
+.travel-reel { position:relative; padding:0; border:0; cursor:zoom-in; aspect-ratio:2908/2018; }
+.travel-reel:last-of-type { aspect-ratio:1788/1244; }
 .travel h2 { color:#08c918; font-family:'Geist Mono',monospace; letter-spacing:-.03em; }
 .travel .notes { display:flex; gap:32px; margin:32px 0 80px; }
 .travel .notes p { max-width:225px; font-size:16px; }
@@ -36,7 +43,7 @@ html[data-theme=dark] .travel header .theme-toggle { background:transparent; }
   .travel { padding:20px 16px; }
   .travel header,.travel footer { font-size:12px; gap:10px; flex-wrap:wrap; }
   .travel header { display:grid; grid-template-columns:1fr auto; }
-  .travel .theme-toggle { grid-area:1 / 2; justify-self:end; width:36px; }
+  .travel .theme-toggle { grid-area:1 / 2; justify-self:end; width:44px; }
   .travel h1,.travel h2 { font-size:clamp(21px,5vw,28px); }
   .travel-start,.travel-reel { border-radius:14px; }
   .travel .notes { flex-direction:column; gap:16px; }
