@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <script>
+    (() => {
+      let theme = "light";
+      try { if (localStorage.getItem("portfolio-theme") === "dark") theme = "dark"; } catch {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Как я увеличила вовлечение в пользование программой лояльности РЖД Бонус — Сафразян Лидия</title>
@@ -70,7 +78,7 @@
       <div class="solution-copy"><h2>/Списание и накопление баллов</h2><p>Все пользователи на повторном юикс тесте успешно прошли путь покупки билета за баллы до конца</p></div>
       <div class="case-placeholder case-showreel case-showreel--redemption" data-figma-node="195:2292">
         <button class="case-showreel-toggle" type="button" aria-pressed="false" aria-label="Воспроизведение: покупка билета со списанием баллов">
-          <video src="../assets/rzd-showreels/redemption.mp4?v=3" poster="../assets/rzd-showreels/redemption.jpg?v=3" aria-hidden="true" muted loop playsinline preload="none"></video>
+          <video src="../assets/rzd-showreels/redemption.mp4?v=3" poster="../assets/rzd-showreels/redemption.jpg?v=3" aria-hidden="true" muted loop playsinline preload="auto"></video>
         </button>
       </div>
     </section>
@@ -79,12 +87,12 @@
       <button type="button" class="case-placeholder account-screen image-preview" aria-haspopup="dialog" data-figma-node="195:2275"><img src="../assets/rzd-showreels/desktop-account.png" width="2880" height="1800" loading="lazy" alt="Личный кабинет РЖД на компьютере"></button>
       <button type="button" class="case-placeholder account-screen account-screen--motion image-preview" aria-haspopup="dialog" aria-label="Увеличить видео раздела РЖД Бонус в личном кабинете">
         <img src="../assets/rzd-showreels/desktop-bonus.png" width="2880" height="1800" loading="lazy" alt="">
-        <video src="../assets/rzd-showreels/desktop-bonus-scroll.mp4?v=2" poster="../assets/rzd-showreels/desktop-bonus.png" aria-label="Прокрутка раздела РЖД Бонус" muted loop playsinline preload="none"></video>
+        <video src="../assets/rzd-showreels/desktop-bonus-scroll.mp4?v=2" poster="../assets/rzd-showreels/desktop-bonus.png" aria-label="Прокрутка раздела РЖД Бонус" muted loop playsinline preload="auto"></video>
       </button>
       <div class="case-media-pair">
         <div class="case-placeholder case-showreel case-showreel--levels" data-figma-node="195:2329">
           <button class="case-showreel-toggle" type="button" aria-pressed="false" aria-label="Воспроизведение: уровни программы лояльности">
-            <video src="../assets/rzd-showreels/account-levels.mp4?v=3" poster="../assets/rzd-showreels/account-levels.jpg?v=3" aria-hidden="true" muted loop playsinline preload="none"></video>
+            <video src="../assets/rzd-showreels/account-levels.mp4?v=3" poster="../assets/rzd-showreels/account-levels.jpg?v=3" aria-hidden="true" muted loop playsinline preload="auto"></video>
           </button>
         </div>
         <div class="case-placeholder " data-figma-node="195:2330" aria-hidden="true"></div>
@@ -94,7 +102,7 @@
       <div class="solution-copy"><h2>Обновленный визуал</h2><p>Пользователи отмечали удобство и приятные впечатления от изучения сайта</p></div>
       <div class="case-placeholder case-showreel case-showreel--ticket" data-figma-node="195:2331">
         <button class="case-showreel-toggle" type="button" aria-pressed="false" aria-label="Воспроизведение анимации мобильной и десктопной карточек поезда">
-          <video src="../assets/rzd-showreels/ticket-loop.mp4" poster="../assets/rzd-showreels/ticket-loop.jpg" aria-hidden="true" muted loop playsinline preload="none"></video>
+          <video src="../assets/rzd-showreels/ticket-loop.mp4" poster="../assets/rzd-showreels/ticket-loop.jpg" aria-hidden="true" muted loop playsinline preload="auto"></video>
         </button>
       </div>
       <div class="case-media-pair">
@@ -119,7 +127,8 @@
     <img alt="">
   </dialog>
   <footer class="case-footer case-copy"><a href="../index.html">На главную</a><a href="alfa-bank.html">К следующему кейсу <img class="case-icon next-arrow" src="../assets/rzd-20261120/imgArrowUpCircle.svg" width="24" height="24" alt="" aria-hidden="true"></a></footer>
-  <script src="../js/rzd-case-20261120.js?v=20261210-bonus-scroll"></script>
+  <script src="../js/theme.js?v=1212"></script>
+<script src="../js/rzd-case-20261120.js?v=1212"></script>
   <script src="../js/case-media-reveal.js" defer></script>
 </body>
 </html>

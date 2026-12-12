@@ -1,11 +1,4 @@
 (() => {
-  const button = document.getElementById('theme-toggle');
-  button.addEventListener('click', () => {
-    const dark = document.documentElement.dataset.theme !== 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-  });
   function revealAnchor() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
@@ -29,9 +22,9 @@
     else bonusScroll.pause();
   }
   new IntersectionObserver(([entry]) => {
-    previewVisible = entry.intersectionRatio >= 0.35;
+    previewVisible = entry.isIntersecting;
     if (!lightbox.open) updateBonusPlayback();
-  }, { threshold: 0.35 }).observe(motionPreview);
+  }, { threshold: 0 }).observe(motionPreview);
   reducedMotion.addEventListener('change', updateBonusPlayback);
   document.addEventListener('visibilitychange', updateBonusPlayback);
 
@@ -90,9 +83,9 @@
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= 0.35;
+        visible = entry.isIntersecting;
         update();
-      }, { threshold: 0.35 }).observe(toggle);
+      }, { threshold: 0 }).observe(toggle);
     }
   });
 })();

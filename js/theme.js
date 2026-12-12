@@ -56,5 +56,13 @@
     root.style.colorScheme = theme;
     syncButton();
   });
+  window.addEventListener("pageshow", () => {
+    try {
+      const theme = localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light";
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      syncButton();
+    } catch {}
+  });
   syncButton();
 })();

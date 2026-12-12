@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <script>
+    (() => {
+      let theme = "light";
+      try { if (localStorage.getItem("portfolio-theme") === "dark") theme = "dark"; } catch {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вводные изменились — Т-Банк и Работяги · Лидия Сафразян</title>
   <link rel="stylesheet" href="../css/home-fonts.css">
   <link rel="stylesheet" href="../css/home-controls.css">
   <link rel="stylesheet" href="../css/travel.css?v=1212">
-  <script defer src="../js/theme-toggle.js"></script>
+  <script defer src="../js/theme.js?v=1212"></script>
 </head>
 <body class="travel">
   <header>
@@ -22,7 +30,7 @@
       <h1>ВВОДНЫЕ ИЗМЕНИЛИСЬ: сервис для командировок с тремя кругами правок</h1>
       <p>Антону надо без лишней бюрократической суматохи подать заявку на командировку и соблюсти лимиты, а моя задача — не делать ему мозги и провести его через этот путь элегантно ✨</p>
     </section>
-    <video src="../assets/travel-request.mp4" autoplay muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
+    <video preload="auto" src="../assets/travel-request.mp4" autoplay muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
     <h2>/Выбираем направление, дату<br> и рассказываем о командировке</h2>
     <div class="notes">
       <p>Описание командировки идёт в служебную записку, которая генерируется автоматически.</p>
