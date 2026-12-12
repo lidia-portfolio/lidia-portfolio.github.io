@@ -26,9 +26,9 @@ html[data-theme=dark] .travel header .theme-toggle { background:transparent; }
 .travel h1,.travel h2 { font-size:32px; line-height:1.22; font-weight:400; margin:24px 0 16px; max-width:640px; }
 .travel p { margin:0; max-width:586px; color:var(--muted); }
 .travel-start { display:block; width:98%; height:auto; aspect-ratio: 830/498; object-fit:cover; object-position:top; margin:24px auto 32px; border-radius:24px; }
-.travel-reel { display:grid; place-items:center; aspect-ratio:8/5; background:var(--surface); border-radius:31px; margin-top:24px; }
+.travel-reel { position:relative; overflow:hidden; width:100%; padding:0; border:0; cursor:zoom-in; display:grid; place-items:center; aspect-ratio:8/5; background:var(--surface); border-radius:31px; margin-top:24px; }
 .travel-screen { position:relative; width:86%; aspect-ratio:1280/850; overflow:hidden; border-radius:2% / 3%; }
-.travel video { position:absolute; width:109%; height:auto; left:50%; top:50%; transform:translate(-50%,-50%); }
+.travel-screen video { position:absolute; width:109%; height:auto; left:50%; top:50%; transform:translate(-50%,-50%); }
 .travel h2 { color:#08c918; font-family:'Geist Mono',monospace; letter-spacing:-.03em; }
 .travel .notes { display:flex; gap:32px; margin:32px 0 80px; }
 .travel .notes p { max-width:225px; font-size:16px; }
@@ -42,3 +42,17 @@ html[data-theme=dark] .travel header .theme-toggle { background:transparent; }
   .travel .notes { flex-direction:column; gap:16px; }
   .travel .notes p { max-width:none; }
 }
+
+.travel-reel > video { display:block; width:100%; }
+.travel-reel::after {
+  content:"⤢"; position:absolute; right:12px; top:12px; color:white; background:#141414ad;
+  border-radius:50%; width:32px; font:22px/32px Arial; opacity:0; transition:opacity .2s;
+}
+.travel-reel:is(:hover,:focus-visible)::after { opacity:1; }
+@media(hover:none) { .travel-reel::after { opacity:1; } }
+.reel-viewer { background:transparent; padding:0; border:none; overflow:visible; }
+.reel-viewer::backdrop { background:#000e; }
+.reel-viewer video { display:block; max-width:94vw; max-height:86dvh; border-radius:14px; }
+.reel-viewer button { position:fixed; right:14px; top:10px; background:transparent; border:0; color:white; font:32px/44px Arial; cursor:pointer; }
+body:has(.reel-viewer[open]) { overflow:hidden; }
+.travel main { padding-bottom:64px; }

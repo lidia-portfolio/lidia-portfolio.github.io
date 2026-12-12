@@ -14,7 +14,7 @@
   <title>Вводные изменились — Т-Банк и Работяги · Лидия Сафразян</title>
   <link rel="stylesheet" href="../css/home-fonts.css">
   <link rel="stylesheet" href="../css/home-controls.css">
-  <link rel="stylesheet" href="../css/travel.css?v=1212b">
+  <link rel="stylesheet" href="../css/travel.css?v=flights2">
   <script defer src="../js/theme.js?v=1212"></script>
 </head>
 <body class="travel">
@@ -32,16 +32,24 @@
     </section>
     <img class="travel-start" src="../assets/t-bank/commandirovki.png" width="1080" height="717" alt="Командировки Антона, создание заявки и приглашения">
     <h2>/Выбираем направление, дату<br> и рассказываем о командировке</h2>
-    <div class="travel-reel">
-      <div class="travel-screen">
+    <button type="button" class="travel-reel" aria-label="Увеличить видео оформления заявки">
+      <span class="travel-screen">
         <video preload="auto" src="../assets/travel-request.mp4" autoplay muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
-      </div>
-    </div>
+      </span>
+    </button>
     <div class="notes">
       <p>Описание командировки идёт в служебную записку, которая генерируется автоматически.</p>
       <p>Персональные данные автоматически подтягиваются из личного кабинета.</p>
     </div>
+    <h2>/Выбор рейса</h2>
+    <button type="button" class="travel-reel" aria-label="Увеличить видео выбора рейса">
+      <video src="../assets/travel-flights-star.mp4" preload="auto" muted loop playsinline aria-label="Выбор рейсов туда и обратно и возврат к готовому набору"></video>
+    </button>
   </main>
+  <dialog class="reel-viewer" aria-label="Видео крупным планом">
+    <button type="button" aria-label="Закрыть" autofocus>×</button>
+  </dialog>
+  <script src="../js/travel-reels.js"></script>
   <footer><a href="../index.html">На главную</a><a href="alfa-bank.html">К следующему кейсу →</a></footer>
 </body>
 </html>
