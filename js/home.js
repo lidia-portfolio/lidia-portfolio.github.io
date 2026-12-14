@@ -118,3 +118,18 @@
     }
   });
 })();
+
+(() => {
+  const header = document.querySelector('.home-header');
+  const portrait = document.querySelector('.layout-29');
+  let observer;
+  // The sticky header and its opaque shadow cover the top of the viewport.
+  new ResizeObserver(() => {
+    const edge = header.offsetHeight + parseFloat(getComputedStyle(header).top) + 10;
+    observer?.disconnect();
+    observer = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('has-avatar', entry.boundingClientRect.bottom <= edge);
+    }, {rootMargin: `-${edge}px 0px 0px`});
+    observer.observe(portrait);
+  }).observe(header);
+})();

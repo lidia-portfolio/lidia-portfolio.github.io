@@ -190,3 +190,44 @@ html[data-theme=dark] :is(.case-icon, .concept-arrow img,
 }
 
 html[data-theme=dark] { --accent:#ff86ce; }
+
+.home-identity {
+  position:absolute;
+  left:calc(50% - 370px);
+  top:42px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:44px;
+  font:500 16px/21px "Geist Mono",monospace;
+  letter-spacing:-.8px;
+  visibility:hidden;
+  opacity:0;
+  transform:translateY(8px) scale(1.12);
+  transform-origin:20px center;
+  transition:opacity .18s, transform .28s ease-out, visibility 0s .28s;
+}
+.home-identity img { border-radius:50%; object-fit:cover; }
+.home-header.has-avatar .home-identity {
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  transition-delay:0s;
+}
+@media(max-width:800px) {
+  .home-identity { position:static; flex:none; }
+  .home-header { gap:8px; }
+}
+@media(max-width:570px) {
+  .home-identity span { display:none; }
+  .home-header .layout-6 { font-size:clamp(11px,3.5vw,14px); }
+}
+@media(max-width:374px) {
+  .home-header { gap:5px; }
+  .home-header .theme-toggle { width:44px; }
+  .home-identity img { width:32px; height:32px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-identity { transition:none; }
+  html:has(.home-header) { scroll-behavior:auto; }
+}
