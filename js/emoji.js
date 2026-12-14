@@ -170,7 +170,7 @@
     });
   });
   document.addEventListener("keydown", (event) => {
-    if (event.code !== "KeyT" || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.repeat) return;
+    if (!/^[tт]$/i.test(event.key) || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.repeat) return;
     const t = event.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (document.querySelector(".lb.is-open")) return;
