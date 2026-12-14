@@ -1,7 +1,9 @@
 .travel-logos, .travel-info { display:flex; align-items:center; gap:12px; }
 .travel-logos { flex:none; color:var(--home-muted,#535353); }
 .travel-logos > * { width:48px; height:48px; border-radius:8px; overflow:hidden; background:var(--home-tag,#ededed); }
-.travel-logos span img { display:block; width:27px; height:25px; object-fit:cover; object-position:left center; margin:12px auto; }
+.travel-logos span { display:grid; place-items:center; }
+/* Show only the shield at the left of the full wordmark. */
+.travel-logos span img { display:block; width:26.5px; height:30.5px; object-fit:cover; object-position:left center; transform:translateY(-1px); }
 .travel-info { gap:16px; }
 .travel-card .layout-69 { max-width:370px; }
 @media(min-width:801px) {

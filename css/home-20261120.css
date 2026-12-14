@@ -181,7 +181,9 @@
 #concept-track{width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 #concept-track::-webkit-scrollbar{display:none}
 #concept-track>div{scroll-snap-align:start}
-.concept-arrow{min-width:40px;min-height:40px}
+.concept-arrow{width:40px;height:40px;border-radius:50%}
+html[data-theme=dark] .layout-114{background: url("../assets/college-logo-transparent.png") center/contain no-repeat}
+html[data-theme=dark] .layout-115{opacity:0}
 .concept-arrow:hover{background:var(--home-tag)}
 [data-node-id="191:740"]{display:block;position:relative;width:740px;height:510.075px}
 [data-node-id="191:740"]>div{position:absolute;margin:0}
@@ -271,8 +273,9 @@ html[data-theme=dark] body,html[data-theme=dark] main{background:#161616;color:#
 /* Anchor the collage to the intro rather than allowing it to wrap into the flow. */
 .home-hero{display:grid;grid-template-columns:386px 291.044px;gap:53px;width:730.044px;position:relative;align-items:center}
 .home-collage{width:291.044px;height:352.269px;min-width:291.044px;flex:none}
-.home-art,.home-photo{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-origin:center;cursor:zoom-in}
-.home-art img,.home-photo img,[data-home-zoom]{pointer-events:auto;cursor:zoom-in}
+.home-art,.home-photo{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-origin:center}
+.home-art img,.home-photo img,[data-home-zoom]{pointer-events:auto}
+.home-photo,.home-photo img,[data-home-zoom]{cursor:zoom-in}
 @media(hover:hover) and (min-width:801px){
  .home-art:hover,.home-art:focus-within,.home-photo:hover,.home-photo:focus-within{z-index:3;transform:rotate(.6deg) scale(1.05)}
  [data-node-id="187:10"]:hover,[data-node-id="187:10"]:focus-within{transform:rotate(-.6deg) scale(1.05)}
@@ -301,4 +304,15 @@ html[data-theme=dark] body,html[data-theme=dark] main{background:#161616;color:#
 @media(max-width:800px){
  [data-node-id="187:10"]>div>div{width:53px;height:50px}
  [data-node-id="187:12"]>div>div{width:44px;height:44.8px}
+}
+
+/* Рабочий хаб */
+.hub-phones{position:absolute;inset:0 5% 8%;display:flex;align-items:center;justify-content:center;gap:3%}
+/* Все три мокапа занимают левую часть прозрачного холста 4800 × 3600. */
+.hub-phones>div{width:31%;overflow:hidden}
+.hub-phones img{display:block;width:296.296%;max-width:none;margin-left:-21.3%;pointer-events:none}
+.hub-title{left:5%;width:90%;text-align:center;white-space:normal;text-wrap:balance}
+@media(max-width:800px){
+ #concept-track .layout-104{width:min(480px,94vw)}
+ .hub-title{top:auto;bottom:24px;font-size:14px}
 }
