@@ -151,3 +151,42 @@ html[data-theme=dark] .theme-toggle:hover{background:#353535}
  [data-node-id="191:740"]>div{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-origin:center}
  [data-node-id="191:740"]>div:hover,[data-node-id="191:740"]>div:focus-within{z-index:3;transform:rotate(.6deg) scale(1.05)}
 }
+
+/* Keep navigation above the artwork and below image viewers. */
+.home-header, .case-header, .travel header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--page);
+  box-shadow:0 10px var(--page);
+}
+main.layout-1 { overflow:clip; }
+.home-header { height:87px; top:-28px; }
+.case-header { top:-44px; }
+.travel header { padding-block:12px; margin-block:-12px 37px; }
+.travel .theme-toggle { color:inherit; }
+html { scroll-padding-top:90px; }
+@media(max-width:1000px) {
+  .case-header { top:-12px; }
+  html:has(.case-header) { scroll-padding-top:140px; }
+}
+@media(max-width:800px) {
+  .home-header {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    width:100%;
+    height:auto;
+    top:0;
+    padding-top:12px;
+    margin-top:-12px;
+  }
+  html:has(.travel) { scroll-padding-top:140px; }
+}
+html[data-theme=dark] :is(.case-icon, .concept-arrow img,
+  .home-download img, img[src$="imgArrowUpCircle.svg"], img[src$="imgSparklingLine.svg"]) {
+  filter:brightness(0) invert(93%);
+}
+
+html[data-theme=dark] { --accent:#ff86ce; }

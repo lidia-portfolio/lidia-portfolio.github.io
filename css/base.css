@@ -140,3 +140,5 @@ html[data-theme=dark] .theme-icon{transform:rotate(-18deg) scale(1.04);filter:no
 
 /* Panels use fill alone, without decorative outlines. */
 .badge,.status,.toc-box,.toc-details,.toggle,.table-wrap,.benchmark-board,.benchmark-toolbar,.pill{border:0!important}
+
+html[data-theme=dark] { --accent:#ff86ce; }
