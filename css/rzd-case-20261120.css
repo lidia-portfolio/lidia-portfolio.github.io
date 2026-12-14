@@ -40,7 +40,15 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit;text-decoration:none}
 .case-showreel--redemption .case-showreel-toggle{inset:5%}
 .case-placeholder.case-showreel--ticket{height:auto;aspect-ratio:8/5}
 .case-showreel--ticket .case-showreel-toggle{inset:0}
-.case-showreel--ticket video{width:100%;height:100%}
+.case-showreel--ticket .case-showreel-toggle{background:transparent}
+.case-showreel--ticket img{position:absolute;height:auto;border-radius:min(1.7vw,14px);animation:ticket-format 3.273s ease-in-out infinite paused}
+.case-showreel--ticket .ticket-narrow{width:30.5%;--start:1;--middle:0}
+.case-showreel--ticket .ticket-wide{width:86%;--start:0;--middle:1}
+.case-showreel--ticket [aria-pressed=true] img{animation-play-state:running}
+@keyframes ticket-format{
+  0%,18%,77%,100%{opacity:var(--start)}
+  27%,67%{opacity:var(--middle)}
+}
 .image-preview{display:block;padding:0;overflow:hidden;cursor:zoom-in}
 .case-placeholder.account-screen{height:auto;aspect-ratio:auto;padding:5%}
 .account-screen--motion{position:relative}

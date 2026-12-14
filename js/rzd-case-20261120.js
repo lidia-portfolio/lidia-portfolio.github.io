@@ -56,28 +56,25 @@
     updateBonusPlayback();
   });
 
-  const ticketLoop = document.querySelector('.case-showreel--ticket video');
-  ticketLoop.defaultPlaybackRate = ticketLoop.playbackRate = 1.1;
-
   document.querySelectorAll('.case-showreel-toggle').forEach((toggle) => {
     const video = toggle.querySelector('video');
     let manualPlayback = null;
     let visible = false;
-    const play = () => {
-      video.play().catch(() => {});
+    const setPlaying = (playing) => {
+      if (!video) toggle.setAttribute('aria-pressed', String(playing));
+      else if (playing) video.play().catch(() => {});
+      else video.pause();
     };
     const update = () => {
-      if (visible && !document.hidden && (manualPlayback ?? !reducedMotion.matches)) play();
-      else video.pause();
+      setPlaying(visible && !document.hidden && (manualPlayback ?? !reducedMotion.matches));
     };
 
     toggle.addEventListener('click', () => {
-      manualPlayback = video.paused;
-      if (manualPlayback) play();
-      else video.pause();
+      manualPlayback = toggle.getAttribute('aria-pressed') !== 'true';
+      setPlaying(manualPlayback);
     });
-    video.addEventListener('play', () => toggle.setAttribute('aria-pressed', 'true'));
-    video.addEventListener('pause', () => toggle.setAttribute('aria-pressed', 'false'));
+    video?.addEventListener('play', () => toggle.setAttribute('aria-pressed', 'true'));
+    video?.addEventListener('pause', () => toggle.setAttribute('aria-pressed', 'false'));
     reducedMotion.addEventListener('change', update);
     document.addEventListener('visibilitychange', update);
 

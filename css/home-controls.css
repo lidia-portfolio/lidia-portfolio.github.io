@@ -189,7 +189,7 @@ html[data-theme=dark] :is(.case-icon, .concept-arrow img,
   filter:brightness(0) invert(93%);
 }
 
-html[data-theme=dark] { --accent:#ff86ce; }
+html[data-theme=dark] { --accent:#f570b4; --home-accent:var(--accent); }
 
 .home-identity {
   position:absolute;

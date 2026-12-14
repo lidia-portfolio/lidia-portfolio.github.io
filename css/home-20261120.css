@@ -89,7 +89,7 @@
 .layout-85{background:var(--home-surface);height:464px;position:relative;border-radius:31px;flex-shrink:0;width:100%}
 .layout-86{align-content:stretch;display:flex;flex-direction:column;gap:29px;align-items:center;position:relative;flex-shrink:0;width:100%}
 .layout-87{align-content:stretch;display:flex;align-items:center;justify-content:space-between;position:relative;flex-shrink:0;width:740px}
-.layout-88{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;line-height:42px;position:relative;flex-shrink:0;color:#ff0087;font-size:32px;letter-spacing:-0.96px;width:380px}
+.layout-88{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;line-height:42px;position:relative;flex-shrink:0;color:var(--home-accent);font-size:32px;letter-spacing:-0.96px;width:380px}
 .layout-89{align-content:stretch;display:flex;gap:12px;align-items:center;position:relative;flex-shrink:0}
 .layout-90{align-content:stretch;display:flex;gap:var(--spacing/margin/m,8px);align-items:center;justify-content:center;overflow:clip;padding:var(--spacing/padding/l,12px);position:relative;border-radius:var(--radius/l,12px);flex-shrink:0}
 .layout-91{position:relative;flex-shrink:0;width:16px;height:16px}
@@ -107,7 +107,7 @@
 .layout-103{overflow-wrap:break-word;position:absolute;font-family:"Geist Mono",monospace;font-weight:400;line-height:21px;left:calc(50% - 91px);color:var(--home-ink);font-size:16px;top:547px;letter-spacing:-0.48px;white-space:nowrap}
 .layout-104{background:var(--home-surface);position:relative;border-radius:32px;flex-shrink:0;width:600px;height:600px}
 .layout-105{align-content:stretch;display:flex;flex-direction:column;gap:24px;align-items:flex-start;position:relative;flex-shrink:0;width:763.221px}
-.layout-106{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;line-height:42px;position:relative;flex-shrink:0;color:#ff0087;font-size:32px;letter-spacing:-0.96px;width:100%}
+.layout-106{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;line-height:42px;position:relative;flex-shrink:0;color:var(--home-accent);font-size:32px;letter-spacing:-0.96px;width:100%}
 .layout-107{align-content:stretch;display:flex;flex-direction:column;gap:64px;align-items:flex-start;position:relative;flex-shrink:0;width:100%}
 .layout-108{align-content:stretch;display:flex;gap:64px;align-items:flex-start;position:relative;flex-shrink:0}
 .layout-109{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:500;line-height:25.2px;position:relative;flex-shrink:0;color:var(--home-ink);font-size:24px;letter-spacing:-1.384px;white-space:nowrap}
@@ -145,16 +145,16 @@
 .layout-141{align-content:stretch;display:flex;flex-direction:column;gap:167px;align-items:flex-start;position:relative;flex-shrink:0;width:100%}
 .layout-142{overflow-wrap:break-word;font-family:"Inter",sans-serif;font-weight:400;line-height:22.5px;font-style:normal;position:relative;flex-shrink:0;color:#878787;font-size:16px;letter-spacing:-1.102px;white-space:nowrap}
 .layout-143{overflow-wrap:break-word;font-family:"Inter Tight",sans-serif;line-height:24px;font-style:normal;position:relative;flex-shrink:0;color:var(--home-ink);font-size:16px;white-space:pre}
-.layout-144{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;line-height:22.5px;position:relative;flex-shrink:0;color:#ff0087;font-size:16px;white-space:pre}
+.layout-144{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;line-height:22.5px;position:relative;flex-shrink:0;color:var(--home-accent);font-size:16px;white-space:pre}
 .layout-145{overflow-wrap:break-word;font-family:"Inter Tight",sans-serif;line-height:27px;font-style:normal;position:relative;flex-shrink:0;color:var(--home-ink);font-size:20px;width:401px;font-weight:500}
 .layout-146{overflow-wrap:break-word;font-family:"Inter Tight",sans-serif;line-height:24px;min-width:100%;font-style:normal;position:relative;flex-shrink:0;color:var(--home-ink);font-size:16px;width:min-content}
 .layout-147{align-content:stretch;display:flex;flex-direction:column;gap:24px;align-items:flex-start;position:relative;flex-shrink:0;width:244px}
 .layout-148{overflow-wrap:break-word;font-family:"Inter",sans-serif;font-weight:500;line-height:27px;font-style:normal;position:relative;flex-shrink:0;color:var(--home-ink);font-size:20px;letter-spacing:-1.384px;white-space:nowrap}
 .layout-149{overflow-wrap:break-word;font-family:"Inter Tight",sans-serif;line-height:24px;min-width:100%;font-style:normal;position:relative;flex-shrink:0;color:var(--home-ink);font-size:16px;width:min-content;white-space:pre-wrap}
-.layout-150{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;height:90px;line-height:22.5px;position:relative;flex-shrink:0;color:#ff0087;font-size:16px;width:244px}
+.layout-150{overflow-wrap:break-word;font-family:"Geist Mono",monospace;font-weight:400;height:90px;line-height:22.5px;position:relative;flex-shrink:0;color:var(--home-accent);font-size:16px;width:244px}
 .layout-151{align-content:stretch;display:flex;flex-direction:column;gap:37px;align-items:flex-start;position:relative;flex-shrink:0;width:740px}
 .layout-152{overflow-wrap:break-word;align-content:stretch;display:flex;flex-direction:column;gap:24px;align-items:flex-start;position:relative;flex-shrink:0;width:605px}
-.layout-153{font-family:"Geist Mono",monospace;font-weight:400;line-height:42px;position:relative;flex-shrink:0;color:#ff0087;font-size:32px;letter-spacing:-0.96px;width:100%}
+.layout-153{font-family:"Geist Mono",monospace;font-weight:400;line-height:42px;position:relative;flex-shrink:0;color:var(--home-accent);font-size:32px;letter-spacing:-0.96px;width:100%}
 .layout-154{font-family:"Inter Tight",sans-serif;line-height:24px;font-style:normal;position:relative;flex-shrink:0;color:var(--home-ink);font-size:16px;width:100%}
 .layout-155{grid-column:1;height:179.531px;margin-left:0;margin-top:0;position:relative;border-radius:8px;grid-row:1;width:236.932px}
 .layout-156{position:absolute;height:113.61%;left:-15.88%;max-width:none;top:0;width:115.88%}
