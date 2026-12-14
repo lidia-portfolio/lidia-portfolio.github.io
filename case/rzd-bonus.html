@@ -14,7 +14,7 @@
   <title>Как я увеличила вовлечение в пользование программой лояльности РЖД Бонус — Сафразян Лидия</title>
   <meta name="description" content="Редизайн программы лояльности РЖД Бонус: исследование, гипотезы и решения.">
   <link rel="stylesheet" href="../css/home-fonts.css">
-  <link rel="stylesheet" href="../css/rzd-case-20261120.css?v=20261214-shine">
+  <link rel="stylesheet" href="../css/rzd-case-20261120.css?v=20261214-select">
   <link rel="stylesheet" href="../css/home-controls.css?v=sticky-1">
 </head>
 <body class="rzd-case">
@@ -130,8 +130,26 @@
       </div>
     </section>
     <section class="solution solution--comparison" id="compare">
-      <div class="solution-copy"><h2>До/после листалка</h2></div>
-      <div class="case-placeholder case-placeholder--comparison" data-figma-node="195:2504" aria-hidden="true"></div>
+      <div class="solution-copy cmp-heading">
+        <h2>До и после</h2>
+        <div class="cmp-picker">
+          <select aria-label="Страница для сравнения" aria-controls="cmp-frame">
+            <option value="tickets">Выбор билета</option>
+            <option value="bonus">Раздел РЖД Бонус в ЛК</option>
+            <option value="passengers">Списание баллов</option>
+            <option value="success">Уровни программы</option>
+          </select>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="cmp-body">
+        <div class="cmp-label"><span>До</span><span>После</span></div>
+        <div class="cmp-frame" id="cmp-frame">
+          <img class="cmp-img cmp-after" data-no-zoom src="../assets/compare/tickets-desktop.jpg" width="2880" height="1800" alt="Редизайн: Выбор билета" decoding="async" loading="lazy">
+          <div class="cmp-before-wrap"><img class="cmp-img cmp-before" data-no-zoom src="../assets/compare/tickets-before.jpg?v=20261106" width="2400" height="1500" alt="Оригинал РЖД: Выбор билета" decoding="async" loading="lazy"></div>
+          <div class="cmp-handle" role="slider" tabindex="0" aria-label="Сравнение: оригинал и редизайн" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
+        </div>
+      </div>
     </section>
   </main>
   <dialog class="case-lightbox" aria-label="Увеличенное изображение">
@@ -143,6 +161,7 @@
   <footer class="case-footer case-copy"><a href="../index.html">На главную</a><a href="alfa-bank.html">К следующему кейсу <img class="case-icon next-arrow" src="../assets/rzd-20261120/imgArrowUpCircle.svg" width="24" height="24" alt="" aria-hidden="true"></a></footer>
   <script src="../js/theme.js?v=1212"></script>
 <script src="../js/rzd-case-20261120.js?v=1212"></script>
+  <script src="../js/compare.js?v=1214-select" defer></script>
   <script src="../js/case-media-reveal.js" defer></script>
 </body>
 </html>

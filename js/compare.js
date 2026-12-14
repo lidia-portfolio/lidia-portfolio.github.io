@@ -6,6 +6,7 @@
   const handle = root.querySelector(".cmp-handle");
   const before = root.querySelector(".cmp-before");
   const after = root.querySelector(".cmp-after");
+  const picker = root.querySelector(".cmp-picker select");
   const tabs = [...root.querySelectorAll(".cmp-tab")];
   const names = { tickets: "Выбор билета", bonus: "Раздел РЖД Бонус в ЛК", passengers: "Списание баллов", success: "Уровни программы" };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,6 +34,20 @@
     else if (e.key === "Home") { e.preventDefault(); set(0); }
     else if (e.key === "End") { e.preventDefault(); set(100); }
   });
+  if (picker) {
+    const update = () => {
+      const slug = picker.value;
+      frame.style.aspectRatio = ["tickets", "bonus"].includes(slug) ? "8/5" : "30/17";
+      before.src = src(slug, "before");
+      after.src = slug === "bonus" ? "../assets/rzd-showreels/desktop-bonus.png" : "../assets/compare/" + slug + "-desktop.jpg";
+      before.alt = "Оригинал РЖД: " + names[slug];
+      after.alt = "Редизайн: " + names[slug];
+      set(50);
+    };
+    picker.addEventListener("change", update);
+    update();
+    return;
+  }
   const preload = (slug) => { ["before", "after"].forEach((k) => { const i = new Image(); i.src = src(slug, k); }); };
   const select = (tab, focus) => {
     const slug = tab.dataset.slug;
