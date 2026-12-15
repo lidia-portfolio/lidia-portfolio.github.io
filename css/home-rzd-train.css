@@ -69,12 +69,12 @@
   background-repeat: no-repeat;
 }
 .rzd-cover .bonus {
-  left: 20.5%;
-  top: 10%;
-  width: 26.3%;
+  left: 21%;
+  top: 12%;
+  width: 28%;
   aspect-ratio: 203/184;
   border-radius: 2.65cqw;
-  transform: rotate(9deg);
+  transform: rotate(-1deg);
   background-image: url(../assets/rzd-showreels/account-history.jpg);
   background-size: 110.6% auto;
   background-position: 50% 51.9%;
@@ -83,11 +83,12 @@
     0 0 0 0.15cqw #ffffff44;
 }
 .rzd-cover .gold {
-  left: 3%;
-  top: 38%;
-  width: 17%;
+  left: 3.7%;
+  z-index: 4;
+  top: 15%;
+  width: 25%;
   aspect-ratio: 1.9;
-  transform: rotate(-14deg);
+  transform: perspective(55cqw) rotateY(-19deg) rotate(23deg);
   background-image: url(../assets/rzd-showreels/hero-gold.webp);
   filter: drop-shadow(0 1cqw 1.4cqw #280e094f);
 }
@@ -111,7 +112,8 @@
   .rzd-cover article {
     left: 2.5%;
     padding: 2cqw;
-    max-width: 52%;
+    max-width: 51%;
+    box-sizing: border-box;
   }
   .rzd-cover article br {
     display: none;
@@ -119,5 +121,31 @@
   .rzd-cover img {
     top: 3%;
     left: 15%;
+  }
+}
+.rzd-cover.promo .gold {
+  border-radius: 2.2cqw;
+  background-size: 102% auto;
+  background-position: center;
+  background-image: url(../assets/rzd-entries/banner.webp);
+  aspect-ratio: 656/484;
+  left: 4%;
+  top: 15%;
+  width: 22%;
+  transform: perspective(55cqw) rotateY(-14deg) rotate(14deg);
+}
+.rzd-cover.promo .bonus {
+  left: 21.5%;
+  width: 30%;
+  top: 10%;
+}
+.rzd-cover.promo img {
+  left: 15%;
+  width: 120%;
+}
+@container (max-width:430px) {
+  .rzd-cover.promo img {
+    left: 17%;
+    width: 117%;
   }
 }
