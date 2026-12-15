@@ -1,6 +1,8 @@
 .layout-85.rzd-cover {
   position: relative;
   overflow: hidden;
+  border-radius: 0;
+  scroll-margin-top: 100px;
   isolation: isolate;
   container-type: inline-size;
   background:
@@ -47,9 +49,9 @@
   left: 10.8%;
   top: -2%;
   z-index: 5;
-  transform: perspective(140cqw) rotateY(var(--turn, 0deg)) rotate(-6deg);
+  transform: perspective(1200px) scale(var(--scale, 1))
+    rotateX(var(--pitch, 0deg)) rotateY(var(--turn, 0deg)) rotate(-6deg);
   transform-origin: 50% 36%;
-  transition: transform 0.3s ease-out;
   filter: drop-shadow(-1cqw 2cqw 2cqw #15192a35);
 }
 .rzd-cover #rzd-train {
@@ -117,10 +119,5 @@
   .rzd-cover img {
     top: 3%;
     left: 15%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rzd-cover img {
-    transition: none;
   }
 }

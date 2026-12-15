@@ -78,16 +78,72 @@
   const allowed = matchMedia(
     "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
   );
-  main.onpointermove = (e) => {
-    if (allowed.matches && e.pointerType === "mouse") {
-      const r = main.getBoundingClientRect();
-      phone.style.setProperty(
-        "--turn",
-        ((e.clientX - r.left) / r.width - 0.5) * 34 + "deg",
-      );
+  // Two critically damped springs for hover depth and horizontal tilt.
+  const depth = { value: 0, velocity: 0, target: 0 };
+  const tilt = { ...depth };
+  let motionFrame, previousTime;
+  function advance(state, speed, dt) {
+    const distance = state.value - state.target;
+    const impulse = state.velocity + speed * distance;
+    const decay = Math.exp(-speed * dt);
+    state.value = state.target + (distance + impulse * dt) * decay;
+    state.velocity = (state.velocity - speed * impulse * dt) * decay;
+    if (
+      Math.abs(state.value - state.target) < 0.0002 &&
+      Math.abs(state.velocity) < 0.002
+    ) {
+      state.value = state.target;
+      state.velocity = 0;
     }
-  };
-  main.onpointerleave = main.onpointercancel = () =>
-    phone.style.removeProperty("--turn");
-  allowed.onchange = main.onpointerleave;
+  }
+  function animatePhone(time) {
+    const dt = Math.min(0.05, Math.max(0, time - previousTime) / 1000);
+    previousTime = time;
+    advance(depth, depth.target ? 24 : 16, dt);
+    advance(tilt, 20, dt);
+    phone.style.setProperty("--scale", 1 - 0.01 * depth.value);
+    phone.style.setProperty("--pitch", -1.2 * depth.value + "deg");
+    phone.style.setProperty("--turn", 1.6 * tilt.value * depth.value + "deg");
+    motionFrame = [depth, tilt].some(
+      (s) => s.value !== s.target || s.velocity !== 0,
+    )
+      ? requestAnimationFrame(animatePhone)
+      : null;
+  }
+  function aim(hover, position = 0) {
+    depth.target = Number(hover);
+    tilt.target = position;
+    if (!motionFrame) {
+      previousTime = performance.now();
+      motionFrame = requestAnimationFrame(animatePhone);
+    }
+  }
+  function follow(event) {
+    if (!allowed.matches || event.pointerType !== "mouse") return;
+    const rect = main.getBoundingClientRect();
+    aim(
+      true,
+      Math.max(
+        -1,
+        Math.min(1, (2 * (event.clientX - rect.left)) / rect.width - 1),
+      ),
+    );
+  }
+  function resetPhone() {
+    if (!allowed.matches || document.hidden) {
+      cancelAnimationFrame(motionFrame);
+      motionFrame = null;
+      for (const state of [depth, tilt])
+        state.value = state.target = state.velocity = 0;
+      for (const key of ["--scale", "--pitch", "--turn"])
+        phone.style.removeProperty(key);
+    } else aim(false);
+  }
+  main.addEventListener("pointerenter", follow);
+  main.addEventListener("pointermove", follow);
+  main.addEventListener("pointerleave", resetPhone);
+  main.addEventListener("pointercancel", resetPhone);
+  window.addEventListener("blur", resetPhone);
+  allowed.addEventListener("change", resetPhone);
+  document.addEventListener("visibilitychange", resetPhone);
 })();
