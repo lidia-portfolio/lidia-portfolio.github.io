@@ -51,7 +51,7 @@
     radius = 5.04;
   let lastStep = -1;
   function drawTrain(seconds) {
-    const step = Math.floor(seconds * 13) % 104;
+    const step = Math.floor(seconds * 10) % 104;
     if (step === lastStep) return;
     lastStep = step;
     c.clearRect(0, 0, 741, 464);

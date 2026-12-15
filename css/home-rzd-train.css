@@ -144,12 +144,12 @@
   top: 7.5%;
 }
 .rzd-cover.promo img {
-  left: 15%;
+  left: 16.6%;
   width: 120%;
 }
 @container (max-width:430px) {
   .rzd-cover.promo img {
-    left: 17%;
+    left: 18%;
     width: 117%;
   }
 }
