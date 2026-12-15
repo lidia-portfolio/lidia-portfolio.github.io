@@ -27,12 +27,13 @@
     .rzd-showcase__card{position:relative;overflow:hidden;background:#f1f1f1;border-radius:16px;min-width:0}
     .rzd-showcase__desktop{padding:clamp(8px,1.5vw,20px) clamp(8px,1.5vw,20px) 0;display:flex;align-items:flex-end}
     .rzd-showcase__desktop img{display:block;width:100%;height:auto;border-radius:2% 2% 0 0;margin-bottom:-7%}
-    .rzd-showcase__phone{position:absolute;inset:clamp(8px,1.5vw,20px);display:flex;justify-content:center;align-items:center;overflow:hidden}
+    .rzd-showcase__phone{padding:0;border:0;background:none;position:absolute;inset:clamp(8px,1.5vw,20px);display:flex;justify-content:center;align-items:center;overflow:hidden}
     .rzd-showcase__phone-inner{mix-blend-mode:multiply;position:relative;height:100%;aspect-ratio:700/1385;max-width:100%;overflow:hidden;clip-path:inset(0 round 16% / 8%)}
     .rzd-showcase__phone-inner video,.rzd-showcase__phone-inner img{display:block;position:absolute;width:146.286%;max-width:none;height:auto;left:-22.857%;top:-5.704%}
     .rzd-showcase__phone-inner img{z-index:1}.rzd-showcase__phone-inner.is-playing img{opacity:0}
     @media(max-width:600px){.rzd-showcase{grid-template-columns:1fr;gap:12px}.rzd-showcase__card{border-radius:12px}.rzd-showcase__card:first-child{height:min(150vw,650px)}.rzd-showcase__phone{inset:16px}.rzd-showcase__desktop{padding:16px 16px 0}}
   </style>
+  <link rel="stylesheet" href="../css/reels.css">
 </head>
 <body class="rzd-centered">
   <header class="hdr">
@@ -76,15 +77,13 @@
 
     <article class="article">
       <div class="rzd-showcase" aria-label="Прототип на телефоне и ноутбуке">
-        <div class="rzd-showcase__card"><div class="rzd-showcase__phone"><div class="rzd-showcase__phone-inner">
+        <div class="rzd-showcase__card"><button class="rzd-showcase__phone reel-trigger" type="button" aria-haspopup="dialog" aria-label="Увеличить видео покупки билета"><span class="rzd-showcase__phone-inner">
           <img data-no-zoom src="../assets/rzd-phone-poster.jpg" alt="Покупка билета в мобильном прототипе" width="1024" height="1536" decoding="async">
           <video muted loop playsinline preload="auto" src="../assets/rzd-phone-journey.mp4" aria-label="Запись покупки билета в мобильном прототипе" data-video-src="../assets/rzd-phone-journey.mp4"></video>
-        </div></div></div>
+        </span></button></div>
         <div class="rzd-showcase__card rzd-showcase__desktop"><img data-no-zoom src="../assets/rzd-laptop-hero.png" width="2240" height="1508" alt="Поиск билетов РЖД на экране ноутбука" decoding="async"></div>
       </div>
-      <script>
-        (()=>{const video=document.querySelector('[data-video-src]');if(!video||matchMedia('(prefers-reduced-motion: reduce)').matches)return;video.addEventListener('playing',()=>video.parentElement.classList.add('is-playing'),{once:true});const start=()=>video.play().catch(()=>{});if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)start();else video.pause()})},{rootMargin:'0px'});observer.observe(video.parentElement)}else start()})();
-      </script>
+
 
 
 
@@ -259,5 +258,9 @@
   <script src="../js/edge-title.js?v=20261102-eleven"></script>
   <script src="../js/case-media-reveal.js" defer></script>
 <script src="../js/scroll.js"></script>
+  <dialog class="reel-viewer" aria-label="Видео крупным планом">
+    <button type="button" aria-label="Закрыть" autofocus>×</button>
+  </dialog>
+  <script src="../js/travel-reels.js?v=1215"></script>
 </body>
 </html>

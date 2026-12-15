@@ -53,15 +53,4 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 }
 
 .travel-reel > video { display:block; width:100%; }
-.travel-reel::after {
-  content:"⤢"; position:absolute; right:12px; top:12px; color:white; background:#141414ad;
-  border-radius:50%; width:32px; font:22px/32px Arial; opacity:0; transition:opacity .2s;
-}
-.travel-reel:is(:hover,:focus-visible)::after { opacity:1; }
-@media(hover:none) { .travel-reel::after { opacity:1; } }
-.reel-viewer { background:transparent; padding:0; border:none; overflow:visible; }
-.reel-viewer::backdrop { background:#000e; }
-.reel-viewer video { display:block; max-width:94vw; max-height:86dvh; border-radius:14px; }
-.reel-viewer button { position:fixed; right:14px; top:10px; background:transparent; border:0; color:white; font:32px/44px Arial; cursor:pointer; }
-body:has(.reel-viewer[open]) { overflow:hidden; }
 .travel main { padding-bottom:64px; }

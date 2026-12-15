@@ -1,18 +1,25 @@
 (() => {
   const viewer = document.querySelector('.reel-viewer');
   let active;
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const video = entry.target.querySelector('video');
-      if (!video || video === active) continue;
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }
-  });
-  document.querySelectorAll('.travel-reel').forEach(button => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.reel-trigger').forEach(button => {
     const video = button.querySelector('video');
     const slot = video.parentElement;
-    observer.observe(button);
+    let visible = false;
+    const update = () => {
+      if (video === active) return;
+      if (visible && !document.hidden && !reduced.matches) video.play().catch(() => {});
+      else video.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(button);
+    reduced.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    if (video.hasAttribute('data-video-src')) {
+      video.addEventListener('playing', () => slot.classList.add('is-playing'), {once:true});
+    }
     const transfer = target => {
       if (target.moveBefore) target.moveBefore(video, null);
       else {
@@ -20,17 +27,18 @@
         target.append(video);
         video.currentTime = time;
       }
-      video.play().catch(() => {});
     };
     button.addEventListener('click', () => {
       active = video;
       viewer.showModal();
       video.controls = true;
       transfer(viewer);
+      video.play().catch(() => {});
       viewer.addEventListener('close', () => {
         video.controls = false;
         transfer(slot);
         active = null;
+        update();
       }, {once:true});
     });
   });
