@@ -15,44 +15,57 @@
   c.fillStyle = "#fffdf7";
   c.shadowColor = "#fff9ee80";
   c.shadowBlur = 5;
-  const pattern = [
-    "                         #########       ",
-    "                             ##          ",
-    "                           ##            ",
-    " #################################       ",
-    "####################################     ",
-    "##   ##   ##   ##   ##   ##   ###   ##   ",
-    "##   ##   ##   ##   ##   ##   ####   ##  ",
-    "######################################## ",
-    "#########################################",
-    "#########################################",
-    "  #######             #######            ",
-    "   ##  ##              ##  ##            ",
+  const engine = [
+    "                  ####       ",
+    " ##########       ####       ",
+    " ##########        ##        ",
+    "  ##     ##    ##  ##        ",
+    "  ##     ##############      ",
+    "  ##     ###############     ",
+    "  ######################     ",
+    "  ######################     ",
+    "#########################    ",
+    "##########################   ",
+    "   ###   ###     ##   ##  #  ",
+    "  ## ## ## ##   #  # #  #  # ",
+    "  ## ## ## ##   #  # #  # ###",
+    "   ###   ###     ##   ##     ",
   ];
-  function occupied(row, column) {
-    const col = ((((column + 15) % 57) + 57) % 57) - 15;
-    if (col >= 0) return pattern[row][col] === "#";
-    if (col === -15 || row < 3) return false;
-    if (row >= 10) return [3, 4, 11, 12].includes(-col);
-    return (row !== 5 && row !== 6) || (col + 45) % 5 < 2;
-  }
-  // Every frame is a different arrangement of equal-sized dots.
-  const dotRadius = 5.5, stepsPerSecond = 11;
+  const carriage = [
+    "",
+    "",
+    " ############################## ",
+    "################################",
+    "##   ##   ##   ##   ##   ##   ##",
+    "##   ##   ##   ##   ##   ##   ##",
+    "##   ##   ##   ##   ##   ##   ##",
+    "################################",
+    "################################",
+    "##################################",
+    "   ##   ##            ##   ##",
+    "  #  # #  #          #  # #  #",
+    "  #  # #  #          #  # #  #",
+    "   ##   ##            ##   ##",
+  ];
+  const pitch = 13.95,
+    radius = 5.04;
   let lastStep = -1;
   function drawTrain(seconds) {
-    const step = Math.floor(seconds * stepsPerSecond) % 57;
+    const step = Math.floor(seconds * 13) % 104;
     if (step === lastStep) return;
     lastStep = step;
     c.clearRect(0, 0, 741, 464);
     c.beginPath();
-    for (let row = 0; row < pattern.length; row++) {
-      for (let j = 0; j < 42; j++) {
-        const col = j + 20 - step;
-        if (!occupied(row, col)) continue;
-        const x = 3 + j * 18,
-          y = 99 + row * 18;
-        c.moveTo(x + dotRadius, y);
-        c.arc(x, y, dotRadius, 0, 2 * Math.PI);
+    for (let j = 0; j * pitch < 741; j++) {
+      const k = (j + 104 - 1 - step) % 104;
+      for (let r = 0; r < 14; r++) {
+        const dot =
+          k < 28 ? engine[r][k] : k >= 36 ? carriage[r][(k - 36) % 34] : null;
+        if (dot !== "#") continue;
+        const x = 4 + j * pitch,
+          y = 104 + r * pitch;
+        c.moveTo(x + radius, y);
+        c.arc(x, y, radius, 0, 2 * Math.PI);
       }
     }
     c.fill();
@@ -74,6 +87,7 @@
   document.addEventListener("visibilitychange", updateMotion);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible) start = performance.now();
     updateMotion();
   }).observe(main);
   const allowed = matchMedia(
