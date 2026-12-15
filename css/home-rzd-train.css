@@ -1,0 +1,126 @@
+.layout-85.rzd-cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse at 16% 3%, #ff6655, transparent 48%),
+    linear-gradient(135deg, #e23224, #ca001c 60%, #820312);
+}
+.rzd-cover .scene {
+  mix-blend-mode: luminosity;
+}
+.rzd-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, #ff432728, #99031955);
+}
+.rzd-cover :is(canvas, img) {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+.rzd-cover .scene {
+  position: absolute;
+  inset: -12%;
+  background: url(../assets/rzd-cover/train-landscape.webp) center 31% / cover;
+  filter: blur(4cqw) grayscale(0.73);
+  opacity: 0.16;
+}
+.rzd-cover #rzd-grain {
+  width: 100%;
+  height: 100%;
+  opacity: 0.23;
+  mix-blend-mode: overlay;
+  z-index: 2;
+}
+.rzd-cover small {
+  display: block;
+  font: 430 max(10px, 1.97cqw) "Inter Tight";
+  margin-top: 1.8cqw;
+  letter-spacing: -0.02em;
+}
+.rzd-cover img {
+  width: 124%;
+  left: 10.8%;
+  top: -2%;
+  z-index: 5;
+  transform: perspective(140cqw) rotateY(var(--turn, 0deg)) rotate(-6deg);
+  transform-origin: 50% 36%;
+  transition: transform 0.3s ease-out;
+  filter: drop-shadow(-1cqw 2cqw 2cqw #15192a35);
+}
+.rzd-cover #rzd-train {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 0.35;
+}
+.rzd-cover .bonus,
+.rzd-cover .gold {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+.rzd-cover .bonus {
+  left: 20.5%;
+  top: 10%;
+  width: 26.3%;
+  aspect-ratio: 203/184;
+  border-radius: 2.65cqw;
+  transform: rotate(9deg);
+  background-image: url(../assets/rzd-showreels/account-history.jpg);
+  background-size: 110.6% auto;
+  background-position: 50% 51.9%;
+  box-shadow:
+    0 1.6cqw 3cqw #30020e55,
+    0 0 0 0.15cqw #ffffff44;
+}
+.rzd-cover .gold {
+  left: 3%;
+  top: 38%;
+  width: 17%;
+  aspect-ratio: 1.9;
+  transform: rotate(-14deg);
+  background-image: url(../assets/rzd-showreels/hero-gold.webp);
+  filter: drop-shadow(0 1cqw 1.4cqw #280e094f);
+}
+.rzd-cover article {
+  position: absolute;
+  z-index: 6;
+  left: 3.7%;
+  bottom: 6%;
+  padding: 2.7cqw 3.1cqw;
+  background: #790012bb;
+  backdrop-filter: blur(2cqw);
+  border: 1px solid #ffffff38;
+  border-radius: 3.2cqw;
+  font:
+    500 max(11px, 2.6cqw)/1.19 "Inter Tight",
+    sans-serif;
+  color: white;
+  letter-spacing: -0.025em;
+}
+@container (max-width:430px) {
+  .rzd-cover article {
+    left: 2.5%;
+    padding: 2cqw;
+    max-width: 52%;
+  }
+  .rzd-cover article br {
+    display: none;
+  }
+  .rzd-cover img {
+    top: 3%;
+    left: 15%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rzd-cover img {
+    transition: none;
+  }
+}
