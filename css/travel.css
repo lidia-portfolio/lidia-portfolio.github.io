@@ -19,7 +19,8 @@
 html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#252525; --muted:#bbb; --home-tag:#303030; --home-muted:#bbb; }
 .travel header,.travel footer { display:flex; align-items:center; justify-content:space-between; gap:16px; font:16px 'Geist Mono',monospace; }
 .travel header { justify-content:flex-end; margin-bottom:49px; }
-.travel .author { margin-right:auto; white-space:nowrap; }
+.travel header .author img { border-radius:50%; object-fit:cover; }
+.travel .author { display:flex; align-items:center; gap:10px; margin-right:auto; white-space:nowrap; }
 .travel a { color:inherit; text-decoration:none; }
 .travel a:hover { text-decoration:underline; }
 .travel section { max-width:740px; margin:auto; }
@@ -42,6 +43,7 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 .travel .notes { display:flex; gap:32px; margin:32px 0 80px; }
 .travel .notes p { max-width:225px; font-size:16px; }
 @media(max-width:650px) {
+  .travel header .author img { width:32px; height:32px; }
   .travel { padding:20px 16px; }
   .travel header,.travel footer { font-size:12px; gap:10px; flex-wrap:wrap; }
   .travel header { display:grid; grid-template-columns:1fr auto; }
