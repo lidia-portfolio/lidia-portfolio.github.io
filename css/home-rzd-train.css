@@ -1,4 +1,7 @@
 .layout-85.rzd-cover {
+  --cover-radius: 31px;
+  border-radius: var(--cover-radius);
+  clip-path: inset(0 round var(--cover-radius));
   position: relative;
   overflow: hidden;
   scroll-margin-top: 100px;
@@ -12,6 +15,7 @@
   mix-blend-mode: luminosity;
 }
 .rzd-cover::before {
+  border-radius: inherit;
   content: "";
   position: absolute;
   inset: 0;
@@ -146,5 +150,10 @@
   .rzd-cover.promo img {
     left: 17%;
     width: 117%;
+  }
+}
+@media (max-width: 800px) {
+  .layout-85.rzd-cover {
+    --cover-radius: 24px;
   }
 }
