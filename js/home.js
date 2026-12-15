@@ -16,7 +16,39 @@
   mobile.addEventListener('change', placeCertificates);
   placeCertificates();
   const track = document.getElementById('concept-track');
-  track.scrollLeft = Math.max(0, (2424 - innerWidth) / 2);
+  // Keep two repeated rows on either side for native scrolling and momentum.
+  track.querySelectorAll("img").forEach(image => { image.draggable = false; });
+  const cards = [...track.children];
+  function copyRow() {
+    return cards.map(card => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
+    });
+  }
+  track.prepend(...copyRow(), ...copyRow());
+  track.append(...copyRow(), ...copyRow());
+  let period;
+  function measure() {
+    const previous = period;
+    period = cards[0].getBoundingClientRect().left - track.children[cards.length].getBoundingClientRect().left;
+    if (!period) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap);
+    track.scrollLeft = previous ? track.scrollLeft * period / previous
+      : 2 * period + Math.max(0, (period - gap - track.clientWidth) / 2);
+  }
+  measure();
+  new ResizeObserver(measure).observe(track);
+  function wrap(left) {
+    if (!period) return left;
+    if (left < period || left >= 3 * period) left += (2 - Math.round(left / period)) * period;
+    return left;
+  }
+  track.addEventListener('scroll', () => {
+    const left = track.scrollLeft;
+    const next = wrap(left);
+    if (next !== left) track.scrollLeft = next;
+  }, {passive: true});
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const carousel = track.closest('section');
   let dragging = null;
@@ -24,16 +56,14 @@
   let resumeTimer;
   let lastFrame;
   let position;
-  let direction = 1;
   let visible = false;
   function advance(direction) {
-    const maximum = track.scrollWidth - track.clientWidth;
+    // Leave room for a full smooth step before the next wrap.
+    if (period) track.scrollLeft = 2 * period + track.scrollLeft - Math.round(track.scrollLeft / period) * period;
     const origin = track.getBoundingClientRect().left;
-    const positions = [...new Set([0, ...[...track.children].map(card => Math.min(maximum, Math.round(card.getBoundingClientRect().left - origin + track.scrollLeft))), maximum])].sort((a, b) => a - b);
-    const target = direction > 0
-      ? positions.find(position => position > track.scrollLeft + 10) ?? 0
-      : positions.reverse().find(position => position < track.scrollLeft - 10) ?? maximum;
-    track.scrollTo({left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    const offsets = [...track.children].map(card => card.getBoundingClientRect().left - origin);
+    const delta = direction > 0 ? offsets.find(x => x > 10) : offsets.reverse().find(x => x < -10);
+    if (delta !== undefined) track.scrollBy({left: delta, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
   let speed = 0;
   let braking = false;
@@ -49,21 +79,14 @@
     lastFrame = undefined;
   }
   function scrollAutomatically(now) {
-    const maximum = track.scrollWidth - track.clientWidth;
+
     const elapsed = lastFrame === undefined ? 0 : Math.min(50, now - lastFrame);
     lastFrame = now;
     const seconds = elapsed / 1000;
     speed = braking ? Math.max(0, speed - seconds * 150) : Math.min(60, speed + seconds * 180);
     if (braking && !speed) return;
-    const distance = direction > 0 ? maximum - position : position;
-    const edgeSpeed = Math.sqrt(300 * Math.max(0, distance));
-    const velocity = Math.min(speed, Math.max(4, edgeSpeed));
-    position = Math.max(0, Math.min(maximum, position + direction * seconds * velocity));
+    position = wrap(position + seconds * speed);
     track.scrollLeft = position;
-    if (position === maximum || position === 0) {
-      direction = position === maximum ? -1 : 1;
-      speed = 0;
-    }
     autoplay = requestAnimationFrame(scrollAutomatically);
   }
   function startAutoplay(delay = 0) {
@@ -78,6 +101,7 @@
   }
   function navigate(direction) {
     stopAutoplay();
+    cancelAnimationFrame(inertia);
     advance(direction);
     startAutoplay(1200);
   }
@@ -88,22 +112,55 @@
   carousel.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') startAutoplay(); });
   carousel.addEventListener('focusin', stopAutoplay);
   carousel.addEventListener('focusout', () => setTimeout(startAutoplay, 0));
+  let inertia;
   track.addEventListener('pointerdown', event => {
     stopAutoplay();
+    cancelAnimationFrame(inertia);
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    dragging = {x: event.clientX, scroll: track.scrollLeft};
+    event.preventDefault();
+    dragging = {x: event.clientX, time: performance.now(), velocity: 0};
     track.setPointerCapture(event.pointerId);
     track.classList.add('is-dragging');
   });
   track.addEventListener('pointermove', event => {
-    if (dragging) track.scrollLeft = dragging.scroll + dragging.x - event.clientX;
+    if (!dragging) return;
+    const now = performance.now();
+    const dx = dragging.x - event.clientX;
+    dragging.velocity = dx / Math.max(8, now - dragging.time);
+    dragging.x = event.clientX;
+    dragging.time = now;
+    track.scrollLeft = wrap(track.scrollLeft + dx);
   });
-  function endDrag() { dragging = null; track.classList.remove('is-dragging'); startAutoplay(1200); }
+  function endDrag(event) {
+    if (!dragging) return;
+    let last = performance.now();
+    let velocity = Math.max(-5, Math.min(5, dragging.velocity));
+    if (last - dragging.time > 80 || reducedMotion.matches || event.type !== 'pointerup') velocity = 0;
+    dragging = null;
+    track.classList.remove('is-dragging');
+    let left = track.scrollLeft;
+    function coast(now) {
+      const dt = Math.max(0, Math.min(50, now - last));
+      last = now;
+      left = wrap(left + velocity * dt);
+      track.scrollLeft = left;
+      velocity *= Math.exp(-dt / 240);
+      if (Math.abs(velocity) > .04) inertia = requestAnimationFrame(coast);
+    }
+    if (velocity) inertia = requestAnimationFrame(coast);
+    startAutoplay(1200);
+  }
   track.addEventListener('pointerup', endDrag);
   track.addEventListener('pointercancel', endDrag);
   track.addEventListener('lostpointercapture', endDrag);
   track.addEventListener('dragstart', event => event.preventDefault());
-  track.addEventListener('wheel', () => startAutoplay(1200), {passive: true});
+  for (const event of ['wheel', 'touchend', 'scrollend']) {
+    track.addEventListener(event, () => {
+      if (event === 'scrollend' && lastFrame !== undefined) return;
+      if (event === 'wheel') cancelAnimationFrame(inertia);
+      startAutoplay(1200);
+    }, {passive: true});
+  }
   track.tabIndex = 0;
   track.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); navigate(event.key === 'ArrowRight' ? 1 : -1); }

@@ -316,3 +316,4 @@ html[data-theme=dark] body,html[data-theme=dark] main{background:#161616;color:#
  #concept-track .layout-104{width:min(480px,94vw)}
  .hub-title{top:auto;bottom:24px;font-size:14px}
 }
+#concept-track, #concept-track *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
