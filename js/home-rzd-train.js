@@ -37,9 +37,10 @@
     return (row !== 5 && row !== 6) || (col + 45) % 5 < 2;
   }
   // Every frame is a different arrangement of equal-sized dots.
+  const dotRadius = 5.5, stepsPerSecond = 11;
   let lastStep = -1;
   function drawTrain(seconds) {
-    const step = Math.floor(seconds * 8) % 57;
+    const step = Math.floor(seconds * stepsPerSecond) % 57;
     if (step === lastStep) return;
     lastStep = step;
     c.clearRect(0, 0, 741, 464);
@@ -50,8 +51,8 @@
         if (!occupied(row, col)) continue;
         const x = 3 + j * 18,
           y = 99 + row * 18;
-        c.moveTo(x + 7.1, y);
-        c.arc(x, y, 7.1, 0, 2 * Math.PI);
+        c.moveTo(x + dotRadius, y);
+        c.arc(x, y, dotRadius, 0, 2 * Math.PI);
       }
     }
     c.fill();
@@ -103,7 +104,7 @@
     advance(tilt, 20, dt);
     phone.style.setProperty("--scale", 1 - 0.01 * depth.value);
     phone.style.setProperty("--pitch", -1.2 * depth.value + "deg");
-    phone.style.setProperty("--turn", 1.6 * tilt.value * depth.value + "deg");
+    phone.style.setProperty("--turn", 9 * tilt.value * depth.value + "deg");
     motionFrame = [depth, tilt].some(
       (s) => s.value !== s.target || s.velocity !== 0,
     )
