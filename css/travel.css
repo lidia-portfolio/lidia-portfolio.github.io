@@ -56,3 +56,24 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 
 .travel-reel > video { display:block; width:100%; }
 .travel main { padding-bottom:64px; }
+
+.travel-reel.limit-demo { aspect-ratio:1440/956; cursor:default; background:#000; }
+.limit-demo > video, .limit-scene { position:absolute; inset:0; width:100%; height:100%; }
+.limit-scene { opacity:0; pointer-events:none; }
+.limit-demo.is-manual .limit-scene { opacity:1; pointer-events:auto; }
+.limit-scene img { display:block; width:100%; height:auto; }
+.limit-demo.is-open img { filter:blur(9px) brightness(.32); }
+.limit-scene canvas { position:absolute; width:47.875%; height:auto; top:50%; left:50%; transform:translate(-50%,-50%); }
+.limit-scene button { position:absolute; padding:0; border:none; background:transparent; cursor:pointer; border-radius:999px; }
+.limit-scene button:focus-visible { outline:3px solid #5ba5ff; outline-offset:2px; }
+.limit-choose { left:29.7%; top:76.25%; width:11.9%; height:3.3%; }
+.limit-replace { left:49.4%; top:65.9%; width:18.1%; height:3.7%; }
+.limit-close { left:64%; top:28.5%; width:4%; height:6%; }
+.limit-choose:hover, .limit-replace:hover { background:#82440026; }
+.limit-close:hover { background:#ffffff1a; }
+.limit-demo:not(.is-open) :is(canvas,.limit-close,.limit-replace),
+.limit-demo.is-open .limit-choose { display:none; }
+@media(max-width:620px) {
+  .travel-reel.limit-demo { aspect-ratio:900/956; }
+  .limit-demo > video, .limit-scene { width:160%; left:-30%; max-width:none; }
+}
