@@ -14,7 +14,7 @@
   <title>Вводные изменились — Т-Банк и Работяги · Лидия Сафразян</title>
   <link rel="stylesheet" href="../css/home-fonts.css">
   <link rel="stylesheet" href="../css/home-controls.css?v=dark-rose-1">
-  <link rel="stylesheet" href="../css/travel.css?v=limit-1">
+  <link rel="stylesheet" href="../css/travel.css?v=gray-1">
   <script defer src="../js/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../css/reels.css">
 </head>
@@ -34,7 +34,7 @@
     <div class="travel-start"><img src="../assets/t-bank/commandirovki.png" width="1080" height="717" alt="Командировки Антона, создание заявки и приглашения"></div>
     <h2>/Выбираем направление, дату<br> и рассказываем о командировке</h2>
     <button type="button" class="travel-reel reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео оформления заявки">
-      <video preload="auto" src="../assets/travel-request.mp4?v=4" autoplay muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
+      <video preload="auto" src="../assets/travel-request.mp4?v=gray-1" autoplay muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
     </button>
     <div class="notes">
       <p>Описание командировки идёт в служебную записку, которая генерируется автоматически.</p>
@@ -42,21 +42,23 @@
     </div>
     <h2>/Выбор рейса</h2>
     <button type="button" class="travel-reel travel-reel-choice reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео выбора рейса">
-      <video src="../assets/travel-flights-star.mp4?v=3" preload="auto" muted loop playsinline aria-label="Выбор рейсов туда и обратно и возврат к готовому набору"></video>
+      <video src="../assets/travel-flights-star.mp4?v=gray-1" preload="auto" muted loop playsinline aria-label="Выбор рейсов туда и обратно и возврат к готовому набору"></video>
     </button>
     <h2 id="hotel">/Выбор отеля</h2>
     <button type="button" class="travel-reel travel-reel-choice reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео выбора отеля">
-      <video src="../assets/travel-hotel.mp4?v=4" preload="auto" muted loop playsinline aria-label="Рекомендованный отель рядом с офисом в Казани, другие варианты и раскрытие списка расположений"></video>
+      <video src="../assets/travel-hotel.mp4?v=gray-1" preload="auto" muted loop playsinline aria-label="Рекомендованный отель рядом с офисом в Казани, другие варианты и раскрытие списка расположений"></video>
     </button>
     <h2 id="limit">/Превышение бюджета</h2>
-    <div class="travel-reel limit-demo" id="limit-demo" role="group" aria-label="Выбор другого билета при превышении бюджета">
-      <video src="../assets/travel-limit.mp4" poster="../assets/travel-limit-hotel.jpg" preload="metadata" muted loop playsinline aria-hidden="true"></video>
-      <div class="limit-scene">
-        <img src="../assets/travel-limit-hotel.jpg" alt="">
-        <button type="button" class="limit-choose" aria-label="Выбрать этот вариант"></button>
-        <canvas width="1560" height="1212" role="img" aria-label="Бюджет превышен на 12 000 ₽. Можно заменить рейс Москва — Казань на рейс в 18:45."></canvas>
-        <button type="button" class="limit-close" aria-label="Закрыть предложение"></button>
-        <button type="button" class="limit-replace" aria-label="Заменить билет и продолжить"></button>
+    <div class="travel-reel">
+      <div class="limit-demo" id="limit-demo" role="group" aria-label="Выбор другого билета при превышении бюджета">
+        <video src="../assets/travel-limit.mp4" poster="../assets/travel-limit-hotel.jpg" preload="metadata" muted loop playsinline aria-hidden="true"></video>
+        <div class="limit-scene">
+          <img src="../assets/travel-limit-hotel.jpg" alt="">
+          <button type="button" class="limit-choose" aria-label="Выбрать этот вариант"></button>
+          <canvas width="1560" height="1212" role="img" aria-label="Бюджет превышен на 12 000 ₽. Можно заменить рейс Москва — Казань на рейс в 18:45."></canvas>
+          <button type="button" class="limit-close" aria-label="Закрыть предложение"></button>
+          <button type="button" class="limit-replace" aria-label="Заменить билет и продолжить"></button>
+        </div>
       </div>
     </div>
   </main>
