@@ -66,7 +66,7 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 .limit-scene { opacity:0; pointer-events:none; }
 .limit-demo.is-manual .limit-scene { opacity:1; pointer-events:auto; }
 .limit-scene img { display:block; width:100%; height:auto; }
-.limit-demo.is-open img { filter:blur(9px) brightness(.32); }
+.limit-demo.is-open .limit-scene > img { filter:blur(9px) brightness(.32); }
 .limit-scene canvas { position:absolute; width:47.875%; height:auto; top:50%; left:50%; transform:translate(-50%,-50%); }
 .limit-scene button { position:absolute; padding:0; border:none; background:transparent; cursor:pointer; border-radius:999px; }
 .limit-scene button:focus-visible { outline:3px solid #5ba5ff; outline-offset:2px; }
@@ -80,4 +80,61 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 @media(max-width:620px) {
   .limit-demo { aspect-ratio:900/956; }
   .limit-demo > video, .limit-scene { width:160%; left:-30%; max-width:none; }
+}
+
+.price-scene { container-type:inline-size; }
+.price-scene > img { transition:filter .45s; }
+#price-demo.is-open .price-scene > img { filter:blur(1cqw) brightness(.14); }
+.price-popup {
+  position:absolute; left:50%; top:47%; width:50.7%; color:#fff;
+  font:400 1.11cqw/1.35 "Neue Haas Unica W1G",Arial,sans-serif;
+  transform:translate(-50%,-50%); opacity:0;
+  transition:opacity .22s, transform .75s cubic-bezier(.22,.7,.23,1);
+}
+.is-open .price-popup { opacity:1; transform:translate(-50%,-50%) scale(1.58); }
+.price-summary {
+  display:grid; grid-template-columns:1fr auto; gap:.97cqw; padding:1.39cqw;
+  background:#252529; border-radius:1.67cqw; font-size:1.53cqw;
+}
+.price-popup button { position:relative; font:inherit; color:inherit; }
+.price-popup .price-keep, .price-action {
+  background:#333335; color:#79acff; border-radius:4cqw;
+  font-size:.97cqw; padding:0 .84cqw; line-height:2.08cqw; white-space:nowrap;
+}
+.price-keep:hover { background:#414145; }
+.price-popup .price-ticket {
+  display:flex; align-items:center; text-align:left; gap:.55cqw;
+  padding:0 1.11cqw; height:5.28cqw; border-radius:1.11cqw;
+  background:#252529; font-size:1.11cqw; box-sizing:border-box;
+}
+.price-summary .price-ticket { background:#333335; width:23.47cqw; }
+.price-ticket::before {
+  content:""; width:1.67cqw; height:1.67cqw; border-radius:50%;
+  background:url(../assets/travel-limit-panel.png) 8.77% 71.75% / 2000% auto;
+}
+.price-ticket span:first-child, .price-ticket s { color:#999da6; }
+.price-ticket b { display:block; font-weight:600; color:white; }
+.price-ticket span:nth-child(2) { margin-left:auto; text-align:right; }
+.price-ticket s { display:block; font-size:.97cqw; }
+.price-caption { margin:1.66cqw 0 2.08cqw; font-size:1.18cqw; }
+.price-options { display:grid; grid-template-columns:1fr 1fr; gap:.56cqw; }
+.price-flight small {
+  position:absolute; top:-.69cqw; left:1.11cqw; background:#389c3d; color:white;
+  border-radius:2cqw; padding:0 .42cqw; font-size:.83cqw; line-height:1.39cqw;
+}
+.price-action {
+  position:absolute; left:var(--x,65%); top:var(--y,80%); transform:translate(-88%,-65%);
+  pointer-events:none; color:#262626; background:#ffdd2d; font-weight:500;
+  opacity:0; box-shadow:0 .14cqw .55cqw #0003;
+}
+.price-flight:is(.active,:focus-visible) .price-action { opacity:1; }
+.price-pointer { position:absolute; pointer-events:none; display:none; width:2.85cqw; }
+.price-pointer img { position:absolute; width:8cqw; left:3.5cqw; top:-.45cqw; }
+#price-demo.is-open.tracking .price-pointer { display:block; }
+#price-demo.is-open.tracking, #price-demo.is-open.tracking button { cursor:none; }
+@media(max-width:620px) {
+  .is-open .price-popup { transform:translate(-50%,-50%) scale(1.16); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .price-popup,.price-scene > img { transition:none; }
 }
