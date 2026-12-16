@@ -38,7 +38,7 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 .travel-start { padding:4.55%; margin-bottom:32px; }
 .travel-start img { display:block; width:100%; height:auto; border-radius:1.9% / 2.9%; }
 .travel-reel { position:relative; padding:0; border:0; cursor:zoom-in; aspect-ratio:2908/2018; }
-.travel-reel:last-of-type { aspect-ratio:1788/1244; }
+.travel-reel-choice { aspect-ratio:1788/1244; }
 .travel h2 { color:#08c918; font-family:'Geist Mono',monospace; letter-spacing:-.03em; }
 .travel .notes { display:flex; gap:32px; margin:32px 0 80px; }
 .travel .notes p { max-width:225px; font-size:16px; }
