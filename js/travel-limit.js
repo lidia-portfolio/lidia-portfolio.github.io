@@ -326,7 +326,11 @@
   // Scrolling the reel under a stationary mouse must not interrupt playback.
   root.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    interact();
+    if (!manual) {
+      const t = video.currentTime;
+      if ((t >= 1.3 && t < 1.66) || (t >= 4.76 && t < 5.08)) return;
+      interact(t >= 1.66 && t < 4.76);
+    }
     if (!open) return;
     const r = stage.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width * 650 - 150;

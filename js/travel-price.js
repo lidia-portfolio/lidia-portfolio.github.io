@@ -93,6 +93,7 @@
   root.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
     if (!manual) {
+      if (video.currentTime >= 5.3 && video.currentTime < 5.75) return;
       interact();
       // Match the recorded zoom instead of replaying the entrance on takeover.
       if (video.currentTime >= 1.3 && video.currentTime < 5.3) {

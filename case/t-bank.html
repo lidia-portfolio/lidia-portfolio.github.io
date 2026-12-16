@@ -14,7 +14,7 @@
   <title>Вводные изменились — Т-Банк и Работяги · Лидия Сафразян</title>
   <link rel="stylesheet" href="../css/home-fonts.css">
   <link rel="stylesheet" href="../css/home-controls.css?v=dark-rose-1">
-  <link rel="stylesheet" href="../css/travel.css?v=price-1">
+  <link rel="stylesheet" href="../css/travel.css?v=hover-2">
   <script defer src="../js/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../css/reels.css">
 </head>
@@ -72,28 +72,10 @@
           <img src="../assets/travel-limit-hotel.jpg" alt="Апартаменты Чак-чак хаус рядом с офисом">
           <button type="button" class="limit-choose" aria-label="Выбрать этот вариант отеля"></button>
           <div class="price-popup" inert>
-            <div class="price-summary">
-              <div>Изменилась цена на билет в Казань</div>
-              <button type="button" class="price-keep">Продолжить с этим билетом</button>
-              <div class="price-ticket">
-                <span><b>18:45 – 20:20</b>Москва – Казань</span>
-                <span><s>16 000 ₽</s>19 990 ₽</span>
-              </div>
-            </div>
-            <div class="price-caption">Подобрали варианты замены</div>
-            <div class="price-options">
-              <button type="button" class="price-ticket price-flight">
-                <span><b>18:45 – 20:20</b>Москва – Казань</span>
-                <span>8 999 ₽</span>
-                <small>Дешевле на 1 500 ₽</small>
-                <span class="price-action">Заменить на этот</span>
-              </button>
-              <button type="button" class="price-ticket price-flight">
-                <span><b>18:45 – 20:20</b>Москва – Казань</span>
-                <span>3 500 ₽</span>
-                <span class="price-action">Заменить на этот</span>
-              </button>
-            </div>
+            <img src="../assets/travel-price-panel.png" alt="Цена билета Москва — Казань с 18:45 до 20:20 выросла с 16 000 до 19 990 ₽. Подобрали варианты замены">
+            <button type="button" class="price-keep" aria-label="Продолжить с этим билетом"></button>
+            <button type="button" class="price-flight" aria-label="Заменить на рейс Москва — Казань за 8 999 ₽"><img class="price-action" src="../assets/travel-price-action.png" alt=""></button>
+            <button type="button" class="price-flight" aria-label="Заменить на рейс Москва — Казань за 3 500 ₽"><img class="price-action" src="../assets/travel-price-action.png" alt=""></button>
           </div>
           <div class="price-pointer" aria-hidden="true">
             <svg viewBox="0 0 32 32"><path d="M2 8Q0 0 8 2L27 8Q34 10 29 16L19 28Q14 34 11 27Z" fill="#f5a545" stroke="white"/></svg>
@@ -111,8 +93,8 @@
     <button type="button" aria-label="Закрыть" autofocus>×</button>
   </dialog>
   <script src="../js/travel-reels.js?v=1215"></script>
-  <script src="../js/travel-limit.js"></script>
-  <script src="../js/travel-price.js"></script>
+  <script src="../js/travel-limit.js?v=hover-2"></script>
+  <script src="../js/travel-price.js?v=hover-2"></script>
   <footer><a href="../index.html">На главную</a><a href="alfa-bank.html">К следующему кейсу →</a></footer>
 <script src="../js/scroll.js"></script>
 </body>
