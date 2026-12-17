@@ -2,8 +2,16 @@
   const viewer = document.querySelector('.reel-viewer');
   let active;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const warmup = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || reduced.matches) continue;
+      entry.target.preload = 'auto';
+      warmup.unobserve(entry.target);
+    }
+  }, {rootMargin: '550px 0px'});
   document.querySelectorAll('.reel-trigger').forEach(button => {
     const video = button.querySelector('video');
+    if (video.preload === 'metadata') warmup.observe(video);
     const slot = video.parentElement;
     let visible = false;
     const update = () => {
