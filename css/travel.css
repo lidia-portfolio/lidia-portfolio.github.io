@@ -6,7 +6,7 @@
 .travel-logos span img { display:block; width:26.5px; height:30.5px; object-fit:cover; object-position:left center; transform:translateY(-1px); }
 .travel-info { gap:16px; }
 .travel-card .layout-85 {
-  --inset:20px;
+  --inset:6px;
   --radius:31px;
   box-sizing:border-box;
   padding:var(--inset);
@@ -25,7 +25,7 @@
 @media(max-width:800px) {
   .travel-card .layout-63, .travel-info { flex-wrap:wrap; gap:12px; }
   .travel-card .layout-84 { width:100%; }
-  .travel-card .layout-85 { --inset:clamp(10px,2.6vw,18px); --radius:24px; height:auto; aspect-ratio:741/464; }
+  .travel-card .layout-85 { --inset:3px; --radius:24px; height:auto; aspect-ratio:741/464; }
 }
 .travel { max-width:848px; margin:auto; padding:56px 20px; color:#292929; font:400 16px/24px 'Inter Tight',Arial,sans-serif; -webkit-font-smoothing:antialiased; --surface:#efefed; --muted:#535353; }
 html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#252525; --muted:#bbb; --home-tag:#303030; --home-muted:#bbb; }
