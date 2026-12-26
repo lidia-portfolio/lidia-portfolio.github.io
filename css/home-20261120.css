@@ -1,5 +1,5 @@
 /* Exact desktop values from Figma 178:4; responsive overrides below. */
-@import url('home-fonts.css');
+@import url('home-fonts.css?v=woff2');
 :root{--home-ink:#292929;--home-muted:#535353;--home-accent:#ff0087;--home-surface:#efefed;--home-tag:#ededed}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--home-ink);font-family:"Inter Tight",sans-serif;font-size:16px;line-height:normal;-webkit-font-smoothing:antialiased}p,h1,h2,h3{margin:0;font-weight:inherit;font-size:inherit}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}img{display:block}a:focus-visible,button:focus-visible{outline:2px solid var(--home-accent);outline-offset:5px}main{position:relative;overflow:hidden;min-height:5657px;width:100%}
 .layout-1{background:white;position:relative;width:100%;height:100%}

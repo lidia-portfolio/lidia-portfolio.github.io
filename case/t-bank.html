@@ -12,12 +12,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вводные изменились — Т-Банк и Работяги · Лидия Сафразян</title>
-  <link rel="stylesheet" href="../css/home-fonts.css">
+  <link rel="stylesheet" href="../css/home-fonts.css?v=woff2">
   <link rel="stylesheet" href="../css/home-controls.css?v=dark-rose-1">
   <link rel="stylesheet" href="../css/travel.css?v=pink-2">
   <script defer src="../js/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../css/reels.css">
   <link rel="stylesheet" href="../css/travel-change.css?v=marker2">
+  <link rel="preload" as="script" href="../js/travel-reels.js?v=early4">
 </head>
 <body class="travel">
   <header>
@@ -35,7 +36,7 @@
     <div class="travel-start"><img src="../assets/t-bank/commandirovki.png" width="1080" height="717" alt="Командировки Антона, создание заявки и приглашения"></div>
     <h2>/Выбираем направление, дату<br> и рассказываем о командировке</h2>
     <button type="button" class="travel-reel reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео оформления заявки">
-      <video preload="auto" poster="../assets/travel-request-poster.jpg" src="../assets/travel-request.mp4?v=fast3" autoplay muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
+      <video preload="auto" poster="../assets/travel-request-poster.jpg" src="../assets/travel-request.mp4?v=fast3" muted loop playsinline aria-label="Оформление заявки на командировку в Казань"></video>
     </button>
     <div class="notes">
       <p>Описание командировки идёт в служебную записку, которая генерируется автоматически.</p>
@@ -59,7 +60,7 @@
       <div class="limit-demo" id="limit-demo" role="group" aria-label="Выбор другого билета при превышении бюджета" aria-describedby="limit-hint">
         <video src="../assets/travel-limit.mp4?v=fast3" poster="../assets/travel-limit-poster.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
         <div class="limit-scene">
-          <img src="../assets/travel-limit-hotel.jpg" alt="">
+          <img loading="lazy" src="../assets/travel-limit-hotel.jpg" alt="">
           <button type="button" class="limit-choose" aria-label="Выбрать этот вариант"></button>
           <canvas width="1560" height="1212" role="img" aria-label="Бюджет превышен на 12 000 ₽. Можно заменить рейс Москва — Казань на рейс в 18:45."></canvas>
           <button type="button" class="limit-close" aria-label="Закрыть предложение"></button>
@@ -80,17 +81,17 @@
           <source src="../assets/travel-price.mp4?v=fast3" type="video/mp4">
         </video>
         <div class="limit-scene price-scene">
-          <img src="../assets/travel-limit-hotel.jpg" alt="Апартаменты Чак-чак хаус рядом с офисом">
+          <img loading="lazy" src="../assets/travel-limit-hotel.jpg" alt="Апартаменты Чак-чак хаус рядом с офисом">
           <button type="button" class="limit-choose" aria-label="Выбрать этот вариант отеля"></button>
           <div class="price-popup" inert>
-            <img src="../assets/travel-price-panel.png" alt="Цена билета Москва — Казань с 18:45 до 20:20 выросла с 16 000 до 19 990 ₽. Подобрали варианты замены">
+            <img loading="lazy" src="../assets/travel-price-panel.png" alt="Цена билета Москва — Казань с 18:45 до 20:20 выросла с 16 000 до 19 990 ₽. Подобрали варианты замены">
             <button type="button" class="price-keep" aria-label="Продолжить с этим билетом"></button>
-            <button type="button" class="price-flight" aria-label="Заменить на рейс Москва — Казань за 8 999 ₽"><img class="price-action" src="../assets/travel-price-action.png" alt=""></button>
-            <button type="button" class="price-flight" aria-label="Заменить на рейс Москва — Казань за 3 500 ₽"><img class="price-action" src="../assets/travel-price-action.png" alt=""></button>
+            <button type="button" class="price-flight" aria-label="Заменить на рейс Москва — Казань за 8 999 ₽"><img loading="lazy" class="price-action" src="../assets/travel-price-action.png" alt=""></button>
+            <button type="button" class="price-flight" aria-label="Заменить на рейс Москва — Казань за 3 500 ₽"><img loading="lazy" class="price-action" src="../assets/travel-price-action.png" alt=""></button>
           </div>
           <div class="price-pointer" aria-hidden="true">
             <svg viewBox="0 0 32 32"><path d="M2 8Q0 0 8 2L27 8Q34 10 29 16L19 28Q14 34 11 27Z" fill="#f5a545" stroke="white"/></svg>
-            <img src="../assets/travel-limit-star.png" alt="">
+            <img loading="lazy" src="../assets/travel-limit-star.png" alt="">
           </div>
         </div>
       </div>
@@ -115,7 +116,7 @@
   <dialog class="reel-viewer" aria-label="Видео крупным планом">
     <button type="button" aria-label="Закрыть" autofocus>×</button>
   </dialog>
-  <script src="../js/travel-reels.js?v=fast3"></script>
+  <script src="../js/travel-reels.js?v=early4"></script>
   <script src="../js/travel-limit.js?v=hover-2"></script>
   <script src="../js/travel-price.js?v=hover-2"></script>
   <script src="../js/travel-change.js"></script>
