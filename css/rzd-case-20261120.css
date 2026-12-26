@@ -78,7 +78,7 @@ html:has(.case-lightbox[open]){overflow:hidden}
 .case-showreel--redemption video{border-radius:clamp(6px,1.1vw,16px)}
 .case-showreel--levels video{width:auto;height:100%;border-radius:clamp(18px,6vw,32px) clamp(18px,6vw,32px) 0 0}
 .case-toc{margin-top:48px}
-.case-toc ol{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;counter-reset:toc}
+.case-toc ol{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;counter-reset:toc}
 .case-toc li{display:flex;align-items:baseline;gap:12px;counter-increment:toc}
 .case-toc li::before{content:counter(toc,decimal-leading-zero);font:400 14px/20px "Geist Mono",monospace;color:var(--home-muted)}
 .case-toc a{padding-block:8px;text-decoration:underline;text-underline-offset:3px}
