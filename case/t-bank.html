@@ -14,7 +14,7 @@
   <title>Вводные изменились — Т-Банк и Работяги · Лидия Сафразян</title>
   <link rel="stylesheet" href="../css/home-fonts.css">
   <link rel="stylesheet" href="../css/home-controls.css?v=dark-rose-1">
-  <link rel="stylesheet" href="../css/travel.css?v=pink-1">
+  <link rel="stylesheet" href="../css/travel.css?v=pink-2">
   <script defer src="../js/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../css/reels.css">
   <link rel="stylesheet" href="../css/travel-change.css">
@@ -50,8 +50,13 @@
       <video poster="../assets/travel-hotel-poster.jpg" src="../assets/travel-hotel.mp4?v=fast3" preload="none" muted loop playsinline aria-label="Рекомендованный отель рядом с офисом в Казани, другие варианты и раскрытие списка расположений"></video>
     </button>
     <h2 id="limit">/Превышение бюджета</h2>
+    <p class="demo-hint" id="limit-hint">
+      <span class="hint-mouse">Наведите курсор на экран и попробуйте нажать на кнопки. Отведите курсор, чтобы продолжить просмотр.</span>
+      <span class="hint-touch">Коснитесь экрана, чтобы попробовать. Через несколько секунд без касаний видео продолжится.</span>
+      <span class="hint-static">Попробуйте нажать на кнопки на экране.</span>
+    </p>
     <div class="travel-reel">
-      <div class="limit-demo" id="limit-demo" role="group" aria-label="Выбор другого билета при превышении бюджета">
+      <div class="limit-demo" id="limit-demo" role="group" aria-label="Выбор другого билета при превышении бюджета" aria-describedby="limit-hint">
         <video src="../assets/travel-limit.mp4?v=fast3" poster="../assets/travel-limit-poster.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
         <div class="limit-scene">
           <img src="../assets/travel-limit-hotel.jpg" alt="">
@@ -63,8 +68,13 @@
       </div>
     </div>
     <h2 id="price">/Повышение цены при оформлении</h2>
+    <p class="demo-hint" id="price-hint">
+      <span class="hint-mouse">Наведите курсор на экран и попробуйте нажать на кнопки. Отведите курсор, чтобы продолжить просмотр.</span>
+      <span class="hint-touch">Коснитесь экрана, чтобы попробовать. Через несколько секунд без касаний видео продолжится.</span>
+      <span class="hint-static">Попробуйте нажать на кнопки на экране.</span>
+    </p>
     <div class="travel-reel">
-      <div class="limit-demo" id="price-demo" role="group" aria-labelledby="price">
+      <div class="limit-demo" id="price-demo" role="group" aria-labelledby="price" aria-describedby="price-hint">
         <video poster="../assets/travel-price-poster.jpg" preload="none" muted loop playsinline aria-hidden="true">
           <source media="(max-width:620px)" src="../assets/travel-price-mobile.mp4?v=fast3" type="video/mp4">
           <source src="../assets/travel-price.mp4?v=fast3" type="video/mp4">
