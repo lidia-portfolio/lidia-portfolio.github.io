@@ -95,8 +95,15 @@ html:has(.case-lightbox[open]){overflow:hidden}
 
 
 
-.process-block,.design-block{margin-top:48px}
-.design-block .process-title{margin-top:0}
+.process-block{margin-top:48px}
+.design-block{margin-top:96px}
+.design-block .process-title{margin-top:0;font-size:clamp(28px,5vw,48px);line-height:1.2}
+#retest{margin-top:16px}
+#retest .results-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;align-items:stretch}
+#retest .result-status{font-size:inherit}
+#retest .result-card{order:initial}
+#retest .result-description strong{display:block;font-weight:500;color:var(--home-ink)}
+#retest .underlined{display:inline-block;margin-top:20px}
 @media(min-width:1001px){.process-block .process-description{max-width:564px}}
 .process-title{margin-top:24px;font:400 24px/31px "Inter Tight",sans-serif;max-width:586px}
 .process-title span{font-family:"Geist Mono",monospace}
@@ -134,7 +141,7 @@ html:has(.case-lightbox[open]){overflow:hidden}
 .ice table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px;line-height:22px}
 .ice th,.ice td{padding:14px 12px;border-bottom:1px solid var(--home-tag);text-align:left;vertical-align:top}
 .ice th{background:var(--home-tag);font-weight:500}.ice td:first-child{width:60%}.ice .num{text-align:center}.ice tr:last-child td{border-bottom:0}
-.solution--points{margin-top:91px}
+.solution--points{margin-top:32px}
 .solution-copy{padding-inline:47px}
 @media(min-width:1001px){:is(.solution--points,.solution--account) .solution-copy{padding-inline:max(47px,calc((100% - 740px)/2))}}
 .solution-copy h2{font:400 32px/42px "Geist Mono",monospace;letter-spacing:-.96px;color:var(--case-green)}
@@ -199,7 +206,7 @@ html[data-theme=dark] .case-disclosure>summary{color:#bbb}
  .process-description{font-size:16px;line-height:24px}.research-description br{display:none}
  .results-grid{display:flex;flex-direction:column;gap:12px}.results-column{display:contents}.result-card{width:100%}.result-card--yes{order:1}.result-card--partial{order:2}.result-card--none{order:3}
  .research-links .case-pill{font-size:14px}
- .solution--points{margin-top:64px}.solution-copy h2{font-size:25px;line-height:33px;letter-spacing:-.75px}
+ .design-block{margin-top:64px}.solution--points{margin-top:24px}.solution-copy h2{font-size:25px;line-height:33px;letter-spacing:-.75px}
  .solution--points,.solution--account{width:calc(100% - 28px)}
  .case-media-pair{grid-template-columns:1fr}.case-media-pair>.case-placeholder{aspect-ratio:409/522}
  .case-footer{gap:20px;font-size:14px;margin-top:48px;padding-bottom:72px}.case-footer>a:last-child{gap:4px}
