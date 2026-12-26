@@ -81,19 +81,16 @@ html:has(.case-lightbox[open]){overflow:hidden}
 .problem-copy{width:564px;max-width:100%}
 .case-labels{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .case-pill{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:8px;border-radius:32px;background:var(--home-tag);color:var(--home-muted);font:400 16px/21px "Geist Mono",monospace;letter-spacing:-.48px}
-.case-pill--problem{color:#e30000}.case-pill--task{color:var(--case-confirmed)}.case-pill--research{text-decoration:underline;text-underline-offset:2px;color:var(--home-ink)}
+.case-pill--problem{color:#e30000}.case-pill--research{text-decoration:underline;text-underline-offset:2px;color:var(--home-ink)}
 .problem-statement{margin-top:24px;font-size:24px;line-height:29px}
-.task-block{margin-top:40px;width:399px;max-width:100%}
-.task-list{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;color:var(--home-muted)}
-.task-list li{position:relative;padding-left:20px;line-height:24px}
-.task-list li:first-child{line-height:19px}
-.task-list li::before{content:"–";position:absolute;left:0}
-.problem-phone{position:absolute;left:580px;top:76px;width:329px;height:525px;display:flex;align-items:center;justify-content:center}
+.problem-phone{position:absolute;left:608px;top:0;width:329px;height:525px;display:flex;align-items:center;justify-content:center}
 .problem-phone img{width:281px;height:499px;object-fit:contain;transform:rotate(5.71deg)}
 
 
 
-.process-block{margin-top:48px}
+.process-block,.design-block{margin-top:48px}
+.design-block .process-title{margin-top:0}
+@media(min-width:1001px){.process-block .process-description{max-width:564px}}
 .process-title{margin-top:24px;font:400 24px/31px "Inter Tight",sans-serif;max-width:586px}
 .process-title span{font-family:"Geist Mono",monospace}
 .process-description{max-width:586px;margin-top:16px;line-height:24px;color:var(--home-muted)}
@@ -190,7 +187,7 @@ html[data-theme=dark] .case-disclosure>summary{color:#bbb}
  .case-header nav{justify-content:space-between;gap:12px}.case-header .case-email{font-size:12px}.case-header .case-cv{gap:4px}
  .case-intro h1{font-size:28px;line-height:34px}.case-brand{width:48px;height:48px}
  .case-pill{font-size:14px;line-height:21px;letter-spacing:-.42px}.case-pill--research{white-space:normal}
- .problem-statement{font-size:22px;line-height:28px}.task-list br{display:none}
+ .problem-statement{font-size:22px;line-height:28px}
  .process-title,.research-body h3,.ice-block h3{font-size:22px;line-height:29px}
  .process-description{font-size:16px;line-height:24px}.research-description br{display:none}
  .results-grid{display:flex;flex-direction:column;gap:12px}.results-column{display:contents}.result-card{width:100%}.result-card--yes{order:1}.result-card--partial{order:2}.result-card--none{order:3}
