@@ -30,6 +30,6 @@
   });
 
   blocks.forEach(block => {
-    if (block.getBoundingClientRect().top >= innerHeight) observer.observe(block);
+    if (!block.querySelector('video') && block.getBoundingClientRect().top >= innerHeight) observer.observe(block);
   });
 })();

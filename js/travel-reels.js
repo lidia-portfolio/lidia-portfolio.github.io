@@ -8,10 +8,10 @@
       entry.target.preload = 'auto';
       warmup.unobserve(entry.target);
     }
-  }, {rootMargin: '550px 0px'});
+  }, {rootMargin: '1100px 0px'});
+  document.querySelectorAll('video[preload="none"]').forEach(video => warmup.observe(video));
   document.querySelectorAll('.reel-trigger').forEach(button => {
     const video = button.querySelector('video');
-    if (video.preload === 'metadata') warmup.observe(video);
     const slot = video.parentElement;
     let visible = false;
     const update = () => {
