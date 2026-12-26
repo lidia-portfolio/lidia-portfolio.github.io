@@ -53,7 +53,7 @@
   top: -2%;
   z-index: 5;
   transform: perspective(1200px) scale(var(--scale, 1))
-    rotateX(var(--pitch, 0deg)) rotateY(var(--turn, 0deg)) rotate(-6deg);
+    rotateX(var(--pitch, 0deg)) rotateY(var(--turn, 0deg));
   transform-origin: 50% 36%;
   filter: drop-shadow(-1cqw 2cqw 2cqw #15192a35);
 }
