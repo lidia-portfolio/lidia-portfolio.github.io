@@ -134,6 +134,7 @@ html:has(.case-lightbox[open]){overflow:hidden}
 .solution-copy{padding-inline:47px}
 @media(min-width:1001px){:is(.solution--points,.solution--account) .solution-copy{padding-inline:max(47px,calc((100% - 740px)/2))}}
 .solution-copy h2{font:400 32px/42px "Geist Mono",monospace;letter-spacing:-.96px;color:var(--case-green)}
+:is(.solution--points,.solution--account) .solution-copy h2{color:var(--home-accent)}
 .solution-copy p{max-width:586px;line-height:24px;margin-top:16px}
 .solution--points .solution-copy p{max-width:452px}
 .solution>.case-placeholder,.solution>.case-media-pair{margin-top:16px}
