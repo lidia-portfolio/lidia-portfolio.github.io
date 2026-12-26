@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../css/travel.css?v=pink-2">
   <script defer src="../js/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../css/reels.css">
-  <link rel="stylesheet" href="../css/travel-change.css">
+  <link rel="stylesheet" href="../css/travel-change.css?v=marker2">
 </head>
 <body class="travel">
   <header>
@@ -101,11 +101,14 @@
     </button>
     <h2 id="changes">/Изменение параметров заявки</h2>
     <figure class="legal-note">
-      <figcaption>Правка юриста</figcaption>
-      <blockquote>Коллеги, <strong>изменение дат, маршрута или бюджета</strong> после согласования командировки может потребовать <strong>повторного утверждения</strong>. <strong>Самостоятельное изменение</strong> утверждённых параметров без проверки полномочий <strong>недопустимо</strong>.</blockquote>
+      <figcaption><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v17m-5 1h10M3 7l9-2 9 2M5 7l-3 7h6L5 7zm14 0-3 7h6l-3-7z"/>
+        <path d="M2 14a3.25 3.25 0 0 0 6 0m8 0a3.25 3.25 0 0 0 6 0"/>
+      </svg>Правка юриста</figcaption>
+      <blockquote>Коллеги, <mark>изменение дат, маршрута или бюджета</mark> после согласования командировки может потребовать <mark>повторного утверждения</mark>. <mark>Самостоятельное изменение</mark> утверждённых параметров без проверки полномочий <mark>недопустимо</mark>.</blockquote>
     </figure>
     <button type="button" class="travel-reel reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео изменения заявки">
-      <video id="change-reel" poster="../assets/travel-change-poster.jpg" src="../assets/travel-change.mp4" preload="none" muted loop playsinline aria-label="Антон меняет обратный рейс и отель, сравнивает варианты и отправляет заявку на повторное согласование. Изменения согласованы."></video>
+      <video id="change-reel" poster="../assets/travel-change-poster.jpg?v=wide2" src="../assets/travel-change.mp4?v=wide2" preload="none" muted loop playsinline aria-label="Антон меняет обратный рейс и отель, сравнивает варианты и отправляет заявку на повторное согласование. Изменения согласованы."></video>
     </button>
     <button type="button" class="change-compare" aria-controls="change-reel" aria-pressed="false">Удерживайте для сравнения</button>
   </main>

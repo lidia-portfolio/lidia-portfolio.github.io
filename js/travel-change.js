@@ -3,7 +3,7 @@
   const video = document.querySelector('#change-reel');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let held = false, timer;
-  // Both frames use the same camera position, before the zoom to the send button.
+  // Both frames use the same camera position, with only the booking details changing.
   function hold() {
     if (held) return;
     clearTimeout(timer);
