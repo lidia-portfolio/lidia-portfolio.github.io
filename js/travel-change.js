@@ -17,7 +17,7 @@
     if (!held) return;
     held = false;
     button.setAttribute('aria-pressed', 'false');
-    video.currentTime = 8.25;
+    video.currentTime = 8.2;
     timer = setTimeout(() => {
       const rect = video.getBoundingClientRect();
       if (!reduced.matches && !document.hidden && rect.bottom > 0 && rect.top < innerHeight)
@@ -41,10 +41,10 @@
       else release();
     });
   }
-  button.addEventListener('click', event => {
-    if (!event.detail && !held) {
-      hold();
-      timer = setTimeout(release, 1500);
-    }
+  video.addEventListener('play', () => {
+    if (held) video.pause();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) release();
   });
 })();
