@@ -1,5 +1,4 @@
-(() => {
-  const root = document.querySelector('#price-demo');
+document.querySelectorAll('#price-demo, #sold-demo').forEach(root => {
   const scene = root.querySelector('.price-scene');
   const video = root.querySelector('video');
   const choose = root.querySelector('.limit-choose');
@@ -143,4 +142,4 @@
   }).observe(root);
   document.addEventListener('visibilitychange', resume);
   reduced.addEventListener('change', resume);
-})();
+});
