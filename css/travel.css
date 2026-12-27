@@ -63,8 +63,14 @@ html[data-theme=dark] .travel { background:#161616; color:#eee; --surface:#25252
 
 .travel main { padding-bottom:64px; }
 
-.travel .demo-hint { margin-top:-8px; font-size:14px; line-height:20px; }
-.demo-hint + .travel-reel { margin-top:16px; }
+.demo-intro { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; margin-top:24px; }
+.travel .demo-intro h2, .demo-intro .travel-reel { margin:0; }
+.demo-intro .travel-reel { grid-column:1 / -1; grid-row:2; }
+.travel .demo-hint { grid-column:2; grid-row:1; max-width:300px; text-align:right; }
+@media(max-width:650px) {
+  .demo-intro { display:flex; flex-direction:column; align-items:stretch; }
+  .travel .demo-hint { max-width:none; text-align:left; }
+}
 .demo-hint span { display:none; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .demo-hint .hint-mouse { display:inline; }
