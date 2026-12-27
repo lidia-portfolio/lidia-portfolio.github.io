@@ -1,5 +1,5 @@
 /* RZD case, Figma 194:762. Gray panels intentionally reserve future mockups. */
-:root{--home-ink:#292929;--home-muted:#535353;--home-accent:#ff0087;--home-surface:#efefed;--home-tag:#ededed;--case-green:#08c918;--case-confirmed:#006307;--case-partial:#9c8a00}
+:root{--home-ink:#292929;--home-muted:#535353;--home-accent:#ff0087;--home-surface:#efefed;--home-tag:#ededed;--case-confirmed:#006307;--case-partial:#9c8a00}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--home-ink);font:400 16px/24px "Inter Tight",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -155,8 +155,7 @@ html:has(.case-lightbox[open]){overflow:hidden}
 .solution--points{margin-top:32px}
 .solution-copy{padding-inline:47px}
 @media(min-width:1001px){:is(.solution--points,.solution--account) .solution-copy{padding-inline:max(47px,calc((100% - 740px)/2))}}
-.solution-copy h2{font:400 32px/42px "Geist Mono",monospace;letter-spacing:-.96px;color:var(--case-green)}
-:is(.solution--points,.solution--account) .solution-copy h2{color:var(--home-accent)}
+.solution-copy h2{font:400 32px/42px "Geist Mono",monospace;letter-spacing:-.96px;color:var(--home-accent)}
 .solution-copy p{max-width:586px;line-height:24px;margin-top:16px}
 .solution-copy p strong{font-weight:600}
 .solution-copy p+p{margin-top:8px}
