@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../css/travel.css?v=pink-2">
   <script defer src="../js/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../css/reels.css">
-  <link rel="stylesheet" href="../css/travel-change.css?v=marker2">
+  <link rel="stylesheet" href="../css/travel-change.css?v=marker3">
   <link rel="preload" as="script" href="../js/travel-reels.js?v=early4">
 </head>
 <body class="travel">
@@ -110,6 +110,19 @@
     </figure>
     <button type="button" class="travel-reel reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео изменения заявки">
       <video id="change-reel" poster="../assets/travel-change-poster.jpg?v=wide2" src="../assets/travel-change.mp4?v=hold3" preload="none" muted loop playsinline aria-label="Антон удерживает «Сравнить», чтобы увидеть прежний обратный рейс и отель, отпускает кнопку и отправляет заявку на повторное согласование. Изменения согласованы."></video>
+    </button>
+    <h2 id="no-hotel">/Командировка без бронирования отеля</h2>
+    <figure class="legal-note">
+      <figcaption><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M7 9h10M7 13h6"/>
+      </svg>Правка продакта</figcaption>
+      <blockquote>
+        <p>Коллеги, выяснили, что <mark>не всем сотрудникам необходимо бронировать гостиницу</mark> в командировке. Кто-то останавливается у родственников, кому-то проживание обеспечивает принимающая сторона.</p>
+        <p>Нужно предусмотреть возможность оформления командировки без бронирования гостиницы. <mark>При этом система должна отличать осознанный отказ от проживания от ситуации, когда сотрудник просто забыл выбрать гостиницу.</mark> Не хотелось бы из-за этого усложнять основной сценарий для остальных сотрудников.</p>
+      </blockquote>
+    </figure>
+    <button type="button" class="travel-reel travel-reel-choice reel-trigger" aria-haspopup="dialog" aria-label="Увеличить видео оформления командировки без отеля">
+      <video poster="../assets/travel-no-hotel-poster.jpg" src="../assets/travel-no-hotel.mp4" preload="none" muted loop playsinline aria-label="При наведении на «Не бронировать отель» из-под кнопки выпрыгивает маскот с вопросом «Точно не надо?»"></video>
     </button>
   </main>
   <dialog class="reel-viewer" aria-label="Видео крупным планом">
