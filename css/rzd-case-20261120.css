@@ -78,12 +78,13 @@ html:has(.case-lightbox[open]){overflow:hidden}
 .case-showreel--redemption video{border-radius:clamp(6px,1.1vw,16px)}
 .case-showreel--levels video{width:auto;height:100%;border-radius:clamp(18px,6vw,32px) clamp(18px,6vw,32px) 0 0}
 .case-toc{margin-top:48px}
-.case-toc ol{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;counter-reset:toc}
-.case-toc li{display:flex;align-items:baseline;gap:12px;counter-increment:toc}
+.case-toc ol{margin:16px 0 0;padding:0;list-style:none;columns:2;column-gap:24px;counter-reset:toc}
+.case-toc li{break-inside:avoid;display:flex;align-items:baseline;gap:12px;counter-increment:toc}
 .case-toc li::before{content:counter(toc,decimal-leading-zero);font:400 14px/20px "Geist Mono",monospace;color:var(--home-muted)}
 .case-toc a{padding-block:8px;text-decoration:underline;text-underline-offset:3px}
 .case-toc a:hover{text-decoration-color:var(--home-accent)}
-@media(max-width:680px){.case-toc ol{display:block}}
+@media(min-width:681px){.case-toc li:nth-child(4){break-before:column}}
+@media(max-width:680px){.case-toc ol{columns:1}}
 .problem-layout{position:relative;margin-top:64px}
 .problem-copy{width:564px;max-width:100%}
 .case-labels{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -96,7 +97,7 @@ html:has(.case-lightbox[open]){overflow:hidden}
 
 
 .process-block{margin-top:48px}
-.design-block{margin-top:96px}
+.design-block{margin-top:48px}
 .design-block .process-title{margin-top:0}
 #retest{margin-top:16px}
 .retest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;color:var(--home-muted)}
@@ -217,7 +218,7 @@ html[data-theme=dark] .case-disclosure>summary{color:#bbb}
  .process-description{font-size:16px;line-height:24px}.research-description br{display:none}
  .results-grid{display:flex;flex-direction:column;gap:12px}.results-column{display:contents}.result-card{width:100%}.result-card--yes{order:1}.result-card--partial{order:2}.result-card--none{order:3}
  .research-links .case-pill{font-size:14px}
- .design-block{margin-top:64px}.solution--points{margin-top:24px}.solution-copy h2{font-size:25px;line-height:33px;letter-spacing:-.75px}
+ .solution--points{margin-top:24px}.solution-copy h2{font-size:25px;line-height:33px;letter-spacing:-.75px}
  .solution--points,.solution--account{width:calc(100% - 28px)}
  .case-media-pair{grid-template-columns:1fr}.case-media-pair>.case-placeholder{aspect-ratio:409/522}
  .case-footer{gap:20px;font-size:14px;margin-top:48px;padding-bottom:72px}.case-footer>a:last-child{gap:4px}
