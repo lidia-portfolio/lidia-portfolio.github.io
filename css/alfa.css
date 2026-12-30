@@ -23,3 +23,7 @@ html:has(.alfa-case) {
 .alfa-case .process-description {
   overflow-wrap: break-word;
 }
+
+.alfa-case .alfa-brand {
+  width: 85px;
+}
