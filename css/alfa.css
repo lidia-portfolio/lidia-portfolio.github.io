@@ -25,5 +25,15 @@ html:has(.alfa-case) {
 }
 
 .alfa-case .alfa-brand {
-  width: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: auto;
+  padding: 12px;
+}
+
+.alfa-case .alfa-brand img {
+  width: 61px;
+  height: auto;
 }
